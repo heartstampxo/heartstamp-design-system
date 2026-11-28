@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 import { cn } from "./utils";
@@ -81,7 +81,10 @@ export interface BtnProps
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /* ── Component ───────────────────────────────────────────────── */
-export function Btn({
+/* forwardRef, not a ref prop: the package supports React 18, where a function
+   component only gets its ref this way. A trigger with asChild (dropdown menu,
+   popover, tooltip) passes its anchor through this ref. */
+export const Btn = React.forwardRef<HTMLButtonElement, BtnProps>(function Btn({
   variant = "default",
   size    = "default",
   type    = "button",
@@ -91,14 +94,34 @@ export function Btn({
   disabledTooltip = "Disabled",
   loading,
   ...props
-}: BtnProps) {
+}, forwardedRef) {
   const textColor = COLOR_MAP[variant ?? "default"];
 
   /* Loading never changes the button's size. The width at rest is measured
      after every non-loading render, and while loading the button is held at
      it, so swapping the label (e.g. "Save" to "Saving…") or adding the
      spinner does not make the button jump. A width passed in style wins. */
-  const ref = useRef<HTMLButtonElement>(null);
+  const ref = useRef<HTMLButtonElement | null>(null);
+  /* The button keeps its own ref for the measurement and also fills the ref
+     it is given. Dropping that one leaves an asChild trigger with no anchor,
+     so its menu opens but is never positioned. */
+  const setRef = useCallback((node: HTMLButtonElement | null) => {
+    ref.current = node;
+    if (typeof forwardedRef === "function") {
+      /* React 19 lets a callback ref return a cleanup. Typed as unknown
+         because the React 18 types say it returns nothing. */
+      const cleanup: unknown = forwardedRef(node);
+      if (typeof cleanup === "function") {
+        return () => {
+          ref.current = null;
+          (cleanup as () => void)();
+        };
+      }
+    } else if (forwardedRef) {
+      forwardedRef.current = node;
+    }
+    return undefined;
+  }, [forwardedRef]);
   const restWidth = useRef<number | null>(null);
   useIsoLayoutEffect(() => {
     if (!loading && ref.current) restWidth.current = ref.current.getBoundingClientRect().width;
@@ -113,7 +136,7 @@ export function Btn({
       disabled={props.disabled || loading}
       aria-busy={loading || undefined}
       {...props}
-      ref={ref}
+      ref={setRef}
     >
       {loading ? (
         <>
@@ -129,4 +152,4 @@ export function Btn({
   }
 
   return button;
-}
+});

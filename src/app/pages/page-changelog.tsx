@@ -30,6 +30,17 @@ const TAG_STYLES: Record<string, { bg: string; color: string }> = {
 
 const RELEASES: Release[] = [
   {
+    version: "2.1.76", date: "28 Nov 2026",
+    title: "Btn passes its ref on, so menus with a Btn trigger open again",
+    tags: ["fix"],
+    items: [
+      "Btn now fills the ref it is given. Since 2.1.74 it kept the ref for itself, to measure the button for the loading state.",
+      "This fixes DropdownMenuTrigger, PopoverTrigger and TooltipTrigger with asChild and a Btn inside. The menu opened but had no anchor, so it stayed off screen and looked like nothing happened.",
+      "Btn takes a ref, on React 18 and React 19. Object refs and callback refs both work.",
+      "The loading state is unchanged. The button still keeps its size while loading.",
+    ],
+  },
+  {
     version: "2.1.75", date: "25 Nov 2026",
     title: "Marketing highlight color, Analytics in the sidebar",
     tags: ["tokens", "feature", "docs"],
