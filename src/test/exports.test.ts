@@ -3,7 +3,8 @@ import * as publicApi from '../index';
 
 describe('public export surface', () => {
   it('exports core HeartStamp components from the package root', () => {
-    expect(publicApi.Btn).toBeTypeOf('function');
+    // Btn is a forwardRef component, which React represents as an object.
+    expect(publicApi.Btn).toBeTypeOf('object');
     expect(publicApi.Inp).toBeTypeOf('function');
     expect(publicApi.Crd).toBeTypeOf('function');
     expect(publicApi.Bdg).toBeTypeOf('function');

@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   Alrt,
@@ -16,6 +16,10 @@ import {
   CrdHeader,
   CrdTitle,
   DdMenu,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
   EMOJI_CATEGORIES,
   EmojiPicker,
   FONT_OPTIONS,
@@ -111,6 +115,43 @@ describe('core component smoke tests', () => {
 });
 
 describe('component behavior and style contracts', () => {
+  it('fills the ref passed to Btn, object or callback', () => {
+    const objectRef = { current: null as HTMLButtonElement | null };
+    const callbackRef = vi.fn();
+    const { unmount } = render(
+      <>
+        <Btn ref={objectRef}>One</Btn>
+        <Btn ref={callbackRef}>Two</Btn>
+      </>,
+    );
+
+    expect(objectRef.current).toBe(screen.getByRole('button', { name: 'One' }));
+    expect(callbackRef).toHaveBeenLastCalledWith(screen.getByRole('button', { name: 'Two' }));
+
+    unmount();
+    expect(objectRef.current).toBeNull();
+    expect(callbackRef).toHaveBeenLastCalledWith(null);
+  });
+
+  it('positions a dropdown menu whose asChild trigger is a Btn', async () => {
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Btn>Actions</Btn>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Edit</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Actions' }), { button: 0, ctrlKey: false });
+
+    // Radix parks a menu with no anchor at translate(0, -200%), off screen.
+    const wrapper = (await screen.findByRole('menu')).parentElement as HTMLElement;
+    await waitFor(() => expect(wrapper.style.transform).not.toContain('-200%'));
+  });
+
   it('applies Btn variant, size, custom class, and disabled styles', () => {
     render(
       <Btn variant="secondary" size="lg" className="custom-btn" disabled>
