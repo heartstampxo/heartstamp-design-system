@@ -5,10 +5,12 @@ import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "lucide-react";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Accordion({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Root>) {
+  markUsed("Accordion");
   return <AccordionPrimitive.Root data-slot="accordion" {...props} />;
 }
 
@@ -16,6 +18,7 @@ function AccordionItem({
   className,
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
+  markUsed("AccordionItem");
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
@@ -30,6 +33,7 @@ function AccordionTrigger({
   children,
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+  markUsed("AccordionTrigger");
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
@@ -52,6 +56,7 @@ function AccordionContent({
   children,
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+  markUsed("AccordionContent");
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"

@@ -26,6 +26,7 @@ import chatAiIconImg    from "../../../assets/stampy/ai-icon.png";
 import chatHomeBgImg    from "../../../assets/stampy/home-bg.webp";
 import stampyIconImg    from "../../../assets/stampy/icon.svg";
 import partyPopperImg   from "../../../assets/stampy/party-popper.gif";
+import { markUsed } from "../../../usage";
 
 /* ─── Types ──────────────────────────────────────────────── */
 
@@ -1964,6 +1965,7 @@ export function StyleSidebar({
   onSelect,
   onApply,
 }: StyleSidebarProps) {
+  markUsed("StyleSidebar");
   const [openState, setOpenState]       = useState(defaultOpen);
   const [activeNav, setActiveNav]       = useState("styles");
   const [selectedState, setSelectedState] = useState<string | null>(null);
@@ -3512,6 +3514,7 @@ export function StyleSidebarMobile({
   onSelect,
   onApply,
 }: StyleSidebarMobileProps) {
+  markUsed("StyleSidebarMobile");
   const [activeState, setActiveState]   = useState<string | undefined>(undefined);
   const [sheetOpen, setSheetOpen]       = useState<string | null>(null);
   const [localSelected, setLocalSelected] = useState<string | null>(null);

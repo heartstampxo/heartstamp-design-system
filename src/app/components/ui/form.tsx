@@ -15,6 +15,7 @@ import {
 
 import { cn } from "./utils";
 import { Label } from "./label";
+import { markUsed } from "../../../usage";
 
 const Form = FormProvider;
 
@@ -35,6 +36,7 @@ const FormField = <
 >({
   ...props
 }: ControllerProps<TFieldValues, TName>) => {
+  markUsed("FormField");
   return (
     <FormFieldContext.Provider value={{ name: props.name }}>
       <Controller {...props} />
@@ -74,6 +76,7 @@ const FormItemContext = React.createContext<FormItemContextValue>(
 );
 
 function FormItem({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("FormItem");
   const id = React.useId();
 
   return (
@@ -91,6 +94,7 @@ function FormLabel({
   className,
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root>) {
+  markUsed("FormLabel");
   const { error, formItemId } = useFormField();
 
   return (
@@ -105,6 +109,7 @@ function FormLabel({
 }
 
 function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
+  markUsed("FormControl");
   const { error, formItemId, formDescriptionId, formMessageId } =
     useFormField();
 
@@ -124,6 +129,7 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
 }
 
 function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
+  markUsed("FormDescription");
   const { formDescriptionId } = useFormField();
 
   return (
@@ -137,6 +143,7 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
 }
 
 function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
+  markUsed("FormMessage");
   const { error, formMessageId } = useFormField();
   const body = error ? String(error?.message ?? "") : props.children;
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { animate } from "motion/react";
+import { markUsed } from "../../../usage";
 
 /** Shared spring-ease curve used across all HS animated components. */
 export const EASE = [0.16, 1, 0.3, 1] as const;
@@ -13,6 +14,7 @@ interface AnimatedCountProps {
 
 /** Counts up from 0 to `value` with a spring ease, optionally formatted. */
 export function AnimatedCount({ value, delay = 0, format }: AnimatedCountProps) {
+  markUsed("AnimatedCount");
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {

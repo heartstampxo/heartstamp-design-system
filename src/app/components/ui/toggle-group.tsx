@@ -6,6 +6,7 @@ import { type VariantProps } from "class-variance-authority";
 
 import { cn } from "./utils";
 import { toggleVariants } from "./toggle";
+import { markUsed } from "../../../usage";
 
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants>
@@ -22,6 +23,7 @@ function ToggleGroup({
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
   VariantProps<typeof toggleVariants>) {
+  markUsed("ToggleGroup");
   return (
     <ToggleGroupPrimitive.Root
       data-slot="toggle-group"
@@ -48,6 +50,7 @@ function ToggleGroupItem({
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
   VariantProps<typeof toggleVariants>) {
+  markUsed("ToggleGroupItem");
   const context = React.useContext(ToggleGroupContext);
 
   return (

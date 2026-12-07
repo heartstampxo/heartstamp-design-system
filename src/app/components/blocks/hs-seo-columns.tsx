@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useInjectedStyle, cssMin } from "../ui/hs-style-inject";
 import { useRevealCascade } from "../ui/hs-reveal";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    SEO COLUMNS — the long-copy band that closes the marketing page.
@@ -162,6 +163,7 @@ export function SeoColumns({
   className,
   style,
 }: SeoColumnsProps) {
+  markUsed("SeoColumns");
   useInjectedStyle("hs-seo", SEO_CSS_MIN);
   const rootRef = React.useRef<HTMLDivElement>(null);
   useRevealCascade(rootRef, reveal, [heading, columns]);

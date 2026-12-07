@@ -5,11 +5,13 @@ import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
 import { CheckIcon } from "lucide-react";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Checkbox({
   className,
   ...props
 }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
+  markUsed("Checkbox");
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"

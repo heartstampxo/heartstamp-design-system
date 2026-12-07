@@ -1,5 +1,6 @@
 import * as React from "react";
 import { useInjectedStyle, cssMin } from "../ui/hs-style-inject";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    TESTIMONIAL — a customer quote over three counting statistics.
@@ -229,6 +230,7 @@ export function Testimonial({
   className,
   style,
 }: TestimonialProps) {
+  markUsed("Testimonial");
   useInjectedStyle("hs-quote", QUOTE_CSS_MIN);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const statsRef = React.useRef<HTMLDivElement>(null);

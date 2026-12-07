@@ -9,6 +9,7 @@ import {
   formPanelShell, panelCtaStyle, panelCtaWrapStyle, panelDescStyle,
   panelHeaderStyle, panelTitleStyle, pillFieldStyle, roundIconBtnStyle,
 } from "./hs-popover-kit";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    HeartStamp — Link Button Editor
@@ -192,6 +193,7 @@ export function LinkBtnEditor({
   style,
   className,
 }: LinkBtnEditorProps) {
+  markUsed("LinkBtnEditor");
   const uid = useId();
   const textId = `${uid}-text`;
   const urlId = `${uid}-url`;

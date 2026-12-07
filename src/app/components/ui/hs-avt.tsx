@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { markUsed } from "../../../usage";
 
 interface AvtProps {
   src?: string;
@@ -8,6 +9,7 @@ interface AvtProps {
 
 /* HeartStamp — Avatar primitive */
 export function Avt({ src, fallback = "AB", size = 40 }: AvtProps) {
+  markUsed("Avt");
   const [err, setErr] = useState(false);
   return (
     <div

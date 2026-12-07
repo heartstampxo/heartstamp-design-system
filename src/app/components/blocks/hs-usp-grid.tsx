@@ -2,6 +2,7 @@ import * as React from "react";
 import { useInjectedStyle, cssMin } from "../ui/hs-style-inject";
 import { useRevealCascade } from "../ui/hs-reveal";
 import { Btn } from "../ui/btn";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    USP GRID — "Why we are different", the selling-points grid.
@@ -357,6 +358,7 @@ export function UspGrid({
   className,
   style,
 }: UspGridProps) {
+  markUsed("UspGrid");
   useInjectedStyle("hs-usp", USP_CSS_MIN);
   const rootRef = React.useRef<HTMLDivElement>(null);
   useRevealCascade(rootRef, reveal, [items, eyebrow, heading]);

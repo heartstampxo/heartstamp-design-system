@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 import { cn } from "./utils";
 import { Tip } from "./hs-tip";
+import { markUsed } from "../../../usage";
 
 /* ─────────────────────────────────────────────────────────────
    Btn — HeartStamp primary button primitive
@@ -95,6 +96,7 @@ export const Btn = React.forwardRef<HTMLButtonElement, BtnProps>(function Btn({
   loading,
   ...props
 }, forwardedRef) {
+  markUsed("Btn");
   const textColor = COLOR_MAP[variant ?? "default"];
 
   /* Loading never changes the button's size. The width at rest is measured

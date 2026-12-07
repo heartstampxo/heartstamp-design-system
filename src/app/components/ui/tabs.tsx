@@ -1,6 +1,7 @@
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { motion } from "motion/react";
+import { markUsed } from "../../../usage";
 
 /* ─────────────────────────────────────────────────────────────
    HeartStamp Tabs — built on @radix-ui/react-tabs
@@ -67,6 +68,7 @@ function Tabs({
   children,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Root>) {
+  markUsed("Tabs");
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
@@ -92,6 +94,7 @@ function TabsList({
   style,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.List>) {
+  markUsed("TabsList");
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
@@ -120,6 +123,7 @@ function TabsTrigger({
   style,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+  markUsed("TabsTrigger");
   return (
     <MotionTrigger
       data-slot="tabs-trigger"
@@ -155,6 +159,7 @@ function TabsContent({
   children,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Content>) {
+  markUsed("TabsContent");
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"

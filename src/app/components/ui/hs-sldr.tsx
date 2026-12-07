@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Slider primitive */
 
@@ -10,6 +11,7 @@ interface SldrProps {
 }
 
 export function Sldr({ value, onChange, min = 0, max = 100 }: SldrProps) {
+  markUsed("Sldr");
   return (
     <div style={{ width: "100%", padding: "var(--space-2) 0", position: "relative" }}>
       <div style={{ height: "var(--space-1)", borderRadius: "var(--radius-full)", background: "var(--muted)", position: "relative" }}>

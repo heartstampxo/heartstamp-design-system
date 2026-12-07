@@ -1,5 +1,6 @@
 import React from "react";
 import { ChevronRight } from "lucide-react";
+import { markUsed } from "../../../usage";
 
 interface BrdProps {
   items: React.ReactNode[];
@@ -7,6 +8,7 @@ interface BrdProps {
 
 /* HeartStamp — Breadcrumb primitive */
 export function Brd({ items }: BrdProps) {
+  markUsed("Brd");
   return (
     <nav style={{ display: "flex", alignItems: "center", gap: "var(--space-1)", fontSize: "var(--font-size-body-13)", flexWrap: "wrap" }}>
       {items.map((item, i) => (

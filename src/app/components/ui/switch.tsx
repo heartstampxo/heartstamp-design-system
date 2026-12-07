@@ -4,11 +4,13 @@ import * as React from "react";
 import * as SwitchPrimitive from "@radix-ui/react-switch";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Switch({
   className,
   ...props
 }: React.ComponentProps<typeof SwitchPrimitive.Root>) {
+  markUsed("Switch");
   return (
     <SwitchPrimitive.Root
       data-slot="switch"

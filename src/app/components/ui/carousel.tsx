@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { cn } from "./utils";
 import { Button } from "./button";
+import { markUsed } from "../../../usage";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
@@ -51,6 +52,7 @@ function Carousel({
   children,
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) {
+  markUsed("Carousel");
   const [carouselRef, api] = useEmblaCarousel(
     {
       ...opts,
@@ -133,6 +135,7 @@ function Carousel({
 }
 
 function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("CarouselContent");
   const { carouselRef, orientation } = useCarousel();
 
   return (
@@ -154,6 +157,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("CarouselItem");
   const { orientation } = useCarousel();
 
   return (
@@ -177,6 +181,7 @@ function CarouselPrevious({
   size = "icon",
   ...props
 }: React.ComponentProps<typeof Button>) {
+  markUsed("CarouselPrevious");
   const { orientation, scrollPrev, canScrollPrev } = useCarousel();
 
   return (
@@ -207,6 +212,7 @@ function CarouselNext({
   size = "icon",
   ...props
 }: React.ComponentProps<typeof Button>) {
+  markUsed("CarouselNext");
   const { orientation, scrollNext, canScrollNext } = useCarousel();
 
   return (

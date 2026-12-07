@@ -2,6 +2,7 @@ import React, { useId, useState } from "react";
 import { Btn } from "./btn";
 import defaultAvatar from "../../../assets/Mascots/Social-Ready Expressions/Small Smile.webp";
 import { FONT_BODY, FONT_HEADING } from "./hs-popover-kit";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    HeartStamp — Coaching Tips
@@ -186,6 +187,7 @@ export function CoachTipCard({
   style,
   className,
 }: CoachTipCardProps) {
+  markUsed("CoachTipCard");
   const uid = useId();
   const titleId = `${uid}-title`;
   const bodyId = `${uid}-body`;
@@ -252,6 +254,7 @@ export function CoachTips({
   showCounter = true,
   ...rest
 }: CoachTipsProps) {
+  markUsed("CoachTips");
   const [internalStep, setInternalStep] = useState(defaultStep);
   const current = step ?? internalStep;
   const tip = tips[current];

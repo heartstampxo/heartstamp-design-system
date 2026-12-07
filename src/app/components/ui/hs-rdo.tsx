@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Radio primitive */
 
@@ -9,6 +10,7 @@ interface RdoProps {
 }
 
 export function Rdo({ checked, onChange, label }: RdoProps) {
+  markUsed("Rdo");
   return (
     <div
       style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", cursor: "pointer" }}

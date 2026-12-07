@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { markUsed } from "../../../usage";
 
 interface CtxMenuItem {
   label?: string;
@@ -14,6 +15,7 @@ interface CtxMenuProps {
 }
 
 export function CtxMenu({ children, items }: CtxMenuProps) {
+  markUsed("CtxMenu");
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 

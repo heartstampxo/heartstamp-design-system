@@ -8,6 +8,7 @@ import phoneStill from "../../../assets/showcase/phone.webp";
 import tabletStill from "../../../assets/showcase/tablet.webp";
 import phoneClip from "../../../assets/showcase/phone.webm";
 import digitalClip from "../../../assets/showcase/digital-3d.webm";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    APP SHOWCASE — the marketing site's three-up device row.
@@ -634,6 +635,7 @@ export function AppShowcase({
   className,
   style,
 }: AppShowcaseProps) {
+  markUsed("AppShowcase");
   useInjectedStyle("hs-fx", FX_CSS_MIN);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const alphaOk = useAlphaVideoOk();

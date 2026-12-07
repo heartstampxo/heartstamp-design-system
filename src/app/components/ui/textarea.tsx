@@ -1,8 +1,10 @@
 import * as React from "react";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+  markUsed("Textarea");
   return (
     <textarea
       data-slot="textarea"

@@ -1,5 +1,6 @@
 import React from "react";
 import { SUBTLE_BORDER } from "./hs-popover-kit";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    HeartStamp — Popover Notch
@@ -45,6 +46,7 @@ export interface PopoverNotchProps {
 }
 
 export function PopoverNotch({ offset }: PopoverNotchProps) {
+  markUsed("PopoverNotch");
   return (
     <span
       aria-hidden="true"

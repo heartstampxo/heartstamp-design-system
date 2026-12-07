@@ -5,11 +5,13 @@ import { GripVerticalIcon } from "lucide-react";
 import * as ResizablePrimitive from "react-resizable-panels";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function ResizablePanelGroup({
   className,
   ...props
 }: React.ComponentProps<typeof ResizablePrimitive.PanelGroup>) {
+  markUsed("ResizablePanelGroup");
   return (
     <ResizablePrimitive.PanelGroup
       data-slot="resizable-panel-group"
@@ -25,6 +27,7 @@ function ResizablePanelGroup({
 function ResizablePanel({
   ...props
 }: React.ComponentProps<typeof ResizablePrimitive.Panel>) {
+  markUsed("ResizablePanel");
   return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />;
 }
 
@@ -35,6 +38,7 @@ function ResizableHandle({
 }: React.ComponentProps<typeof ResizablePrimitive.PanelResizeHandle> & {
   withHandle?: boolean;
 }) {
+  markUsed("ResizableHandle");
   return (
     <ResizablePrimitive.PanelResizeHandle
       data-slot="resizable-handle"

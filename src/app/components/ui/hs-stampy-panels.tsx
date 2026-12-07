@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "motion/react";
 
 import { dmSans400, dmSans500, TADA_SCOPED_TOKENS } from "./hs-stampy-constants";
 import { useTypewriter } from "./hs-stampy-hooks";
+import { markUsed } from "../../../usage";
 
 // ── TadaBanner ─────────────────────────────────────────────────────────────
 
@@ -18,6 +19,7 @@ export function TadaBanner({
 }: {
   loadingDuration?: number; loadingTitle?: string; loadingMessage?: string; doneTitle?: string; doneMessage?: string; partyPopperSrc?: string;
 }) {
+  markUsed("TadaBanner");
   const [isDone, setIsDone] = useState(false);
   const scopeId = useId().replace(/:/g, "");
 
@@ -108,6 +110,7 @@ export function ChatHomeScreen({
   showMascot = true,
   compact = false,
 }: ChatHomeScreenProps) {
+  markUsed("ChatHomeScreen");
   const { displayText, isTyping } = useTypewriter(examplePrompts);
 
   if (compact) {
@@ -210,6 +213,7 @@ export function ChatHeader({
   onRename,
   embedded = false,
 }: ChatHeaderProps) {
+  markUsed("ChatHeader");
   const [dropdownOpen, setDropdownOpen] = useState(defaultDropdownOpen);
   const [localConversations, setLocalConversations] = useState(conversations);
   const [editingConvoId, setEditingConvoId] = useState<string | null>(null);

@@ -15,6 +15,7 @@ import { WorkingSpinner, StampyBubble, UserBubble, UserImageBubble, StyleCarouse
 import { OverflowMenu, ChecklistOverflowMenu, TemplateOverflowMenu, ActionOverflowMenuList, ActionChecklistOverflowMenu } from "./hs-stampy-menus";
 import { ChatHomeInput, ChatConversationInput, OccasionSuggestions } from "./hs-stampy-inputs";
 import { TadaBanner, ChatHomeScreen, ChatHeader } from "./hs-stampy-panels";
+import { markUsed } from "../../../usage";
 
 // Assets are passed as props to avoid bloating the library bundle.
 // Consumers import their own assets or use the defaults from the demo page.
@@ -67,6 +68,7 @@ export function StampyChatbot({
   embedded = false,
   onClose,
 }: StampyChatbotProps) {
+  markUsed("StampyChatbot");
   const [isOpen, setIsOpen] = useState(embedded ? true : false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(true);

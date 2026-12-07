@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Textarea primitive */
 
@@ -12,6 +13,7 @@ interface TareaProps {
 }
 
 export function Tarea({ placeholder, rows = 3, disabled, value, onChange, style }: TareaProps) {
+  markUsed("Tarea");
   const [internal, setInternal] = useState("");
   const [focused, setFocused] = useState(false);
 

@@ -7,8 +7,10 @@ import {
 
 import { cn } from "./utils";
 import { Button, buttonVariants } from "./button";
+import { markUsed } from "../../../usage";
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
+  markUsed("Pagination");
   return (
     <nav
       role="navigation"
@@ -24,6 +26,7 @@ function PaginationContent({
   className,
   ...props
 }: React.ComponentProps<"ul">) {
+  markUsed("PaginationContent");
   return (
     <ul
       data-slot="pagination-content"
@@ -34,6 +37,7 @@ function PaginationContent({
 }
 
 function PaginationItem({ ...props }: React.ComponentProps<"li">) {
+  markUsed("PaginationItem");
   return <li data-slot="pagination-item" {...props} />;
 }
 
@@ -48,6 +52,7 @@ function PaginationLink({
   size = "icon",
   ...props
 }: PaginationLinkProps) {
+  markUsed("PaginationLink");
   return (
     <a
       aria-current={isActive ? "page" : undefined}
@@ -69,6 +74,7 @@ function PaginationPrevious({
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>) {
+  markUsed("PaginationPrevious");
   return (
     <PaginationLink
       aria-label="Go to previous page"
@@ -86,6 +92,7 @@ function PaginationNext({
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>) {
+  markUsed("PaginationNext");
   return (
     <PaginationLink
       aria-label="Go to next page"
@@ -103,6 +110,7 @@ function PaginationEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
+  markUsed("PaginationEllipsis");
   return (
     <span
       aria-hidden

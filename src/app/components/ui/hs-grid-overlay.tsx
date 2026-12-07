@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Grid3x3 } from "lucide-react";
 import { Btn } from "./btn";
 import { FONT_BODY, FONT_HEADING } from "./hs-popover-kit";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    HeartStamp — Grid Overlay
@@ -77,6 +78,7 @@ export interface GridOverlayProps {
 }
 
 export function GridOverlay({ visible = false, columns, alignTo }: GridOverlayProps) {
+  markUsed("GridOverlay");
   const [box, setBox] = useState<{ left: number; width: number } | null>(null);
   const [viewport, setViewport] = useState(() =>
     typeof window === "undefined" ? 1200 : window.innerWidth,
@@ -298,6 +300,7 @@ export function GridInspector({
   style,
   className,
 }: GridInspectorProps) {
+  markUsed("GridInspector");
   const [visible, setVisible] = useState(defaultVisible);
   const [viewport, setViewport] = useState(() =>
     typeof window === "undefined" ? 1200 : window.innerWidth,

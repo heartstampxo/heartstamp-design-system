@@ -1,8 +1,10 @@
 import * as React from "react";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+  markUsed("Input");
   return (
     <input
       type={type}

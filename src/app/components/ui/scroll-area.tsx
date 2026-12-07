@@ -4,6 +4,7 @@ import * as React from "react";
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function ScrollArea({
   className,
@@ -13,6 +14,7 @@ function ScrollArea({
 }: React.ComponentProps<typeof ScrollAreaPrimitive.Root> & {
   viewportRef?: React.Ref<HTMLDivElement>;
 }) {
+  markUsed("ScrollArea");
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
@@ -37,6 +39,7 @@ function ScrollBar({
   orientation = "vertical",
   ...props
 }: React.ComponentProps<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>) {
+  markUsed("ScrollBar");
   return (
     <ScrollAreaPrimitive.ScrollAreaScrollbar
       data-slot="scroll-area-scrollbar"

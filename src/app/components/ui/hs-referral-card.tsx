@@ -7,6 +7,7 @@ import {
 } from "motion/react";
 import hsCoinImg from "../../../assets/hs-coin.webp";
 import { EASE } from "./hs-motion-utils";
+import { markUsed } from "../../../usage";
 
 const SPRING = { stiffness: 120, damping: 18, mass: 0.8 };
 
@@ -31,6 +32,7 @@ export function ReferralCard({
   style,
   className,
 }: ReferralCardProps) {
+  markUsed("ReferralCard");
   const [copied, setCopied] = useState(false);
   const referralUrl = `hsxo.ai/r/${referralCode}`;
   const inputRef    = useRef<HTMLInputElement>(null);

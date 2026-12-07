@@ -1,5 +1,6 @@
 import React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Pagination primitive */
 
@@ -10,6 +11,7 @@ interface PgnProps {
 }
 
 export function Pgn({ total = 10, current = 1, onChange }: PgnProps) {
+  markUsed("Pgn");
   return (
     <div style={{ display: "flex", alignItems: "center", gap: "var(--space-0)" }}>
       <button

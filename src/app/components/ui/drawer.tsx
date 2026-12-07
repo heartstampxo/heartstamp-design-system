@@ -4,28 +4,33 @@ import * as React from "react";
 import { Drawer as DrawerPrimitive } from "vaul";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Drawer({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
+  markUsed("Drawer");
   return <DrawerPrimitive.Root data-slot="drawer" {...props} />;
 }
 
 function DrawerTrigger({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Trigger>) {
+  markUsed("DrawerTrigger");
   return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />;
 }
 
 function DrawerPortal({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Portal>) {
+  markUsed("DrawerPortal");
   return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />;
 }
 
 function DrawerClose({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Close>) {
+  markUsed("DrawerClose");
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />;
 }
 
@@ -33,6 +38,7 @@ function DrawerOverlay({
   className,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Overlay>) {
+  markUsed("DrawerOverlay");
   return (
     <DrawerPrimitive.Overlay
       data-slot="drawer-overlay"
@@ -50,6 +56,7 @@ function DrawerContent({
   children,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Content>) {
+  markUsed("DrawerContent");
   return (
     <DrawerPortal data-slot="drawer-portal">
       <DrawerOverlay />
@@ -73,6 +80,7 @@ function DrawerContent({
 }
 
 function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("DrawerHeader");
   return (
     <div
       data-slot="drawer-header"
@@ -83,6 +91,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("DrawerFooter");
   return (
     <div
       data-slot="drawer-footer"
@@ -96,6 +105,7 @@ function DrawerTitle({
   className,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Title>) {
+  markUsed("DrawerTitle");
   return (
     <DrawerPrimitive.Title
       data-slot="drawer-title"
@@ -109,6 +119,7 @@ function DrawerDescription({
   className,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Description>) {
+  markUsed("DrawerDescription");
   return (
     <DrawerPrimitive.Description
       data-slot="drawer-description"

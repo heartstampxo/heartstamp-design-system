@@ -2,6 +2,7 @@ import React, { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Ppvr } from "./hs-ppvr";
 import { Sep } from "./hs-sep";
+import { markUsed } from "../../../usage";
 
 /*
   hs-order-summary-card — Checkout order summary panel
@@ -387,6 +388,7 @@ export function OrderSummaryCard({
   style,
   className,
 }: OrderSummaryCardProps) {
+  markUsed("OrderSummaryCard");
   const [isMobile,      setIsMobile]      = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);

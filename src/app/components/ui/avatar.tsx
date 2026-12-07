@@ -4,11 +4,13 @@ import * as React from "react";
 import * as AvatarPrimitive from "@radix-ui/react-avatar";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Avatar({
   className,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Root>) {
+  markUsed("Avatar");
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
@@ -25,6 +27,7 @@ function AvatarImage({
   className,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Image>) {
+  markUsed("AvatarImage");
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"
@@ -38,6 +41,7 @@ function AvatarFallback({
   className,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
+  markUsed("AvatarFallback");
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"

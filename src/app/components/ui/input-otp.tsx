@@ -5,6 +5,7 @@ import { OTPInput, OTPInputContext } from "input-otp";
 import { MinusIcon } from "lucide-react";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function InputOTP({
   className,
@@ -13,6 +14,7 @@ function InputOTP({
 }: React.ComponentProps<typeof OTPInput> & {
   containerClassName?: string;
 }) {
+  markUsed("InputOTP");
   return (
     <OTPInput
       data-slot="input-otp"
@@ -27,6 +29,7 @@ function InputOTP({
 }
 
 function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("InputOTPGroup");
   return (
     <div
       data-slot="input-otp-group"
@@ -43,6 +46,7 @@ function InputOTPSlot({
 }: React.ComponentProps<"div"> & {
   index: number;
 }) {
+  markUsed("InputOTPSlot");
   const inputOTPContext = React.useContext(OTPInputContext);
   const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {};
 
@@ -67,6 +71,7 @@ function InputOTPSlot({
 }
 
 function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
+  markUsed("InputOTPSeparator");
   return (
     <div data-slot="input-otp-separator" role="separator" {...props}>
       <MinusIcon />

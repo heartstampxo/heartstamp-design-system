@@ -1,5 +1,6 @@
 import React from "react";
 import lockupDark from "../../../assets/type=Lockup, color=brand, Theme=Dark.svg?url";
+import { markUsed } from "../../../usage";
 
 /* ─────────────────────────────────────────────────────────────
    hs-logo — HeartStamp brand logo primitives
@@ -396,6 +397,7 @@ export function HSLogo({
   style,
   className,
 }: HSLogoProps) {
+  markUsed("HSLogo");
   const el =
     type === "emblem"
       ? <Emblem color={color} height={height} />
@@ -408,9 +410,11 @@ export function HSLogo({
 
 /* ── Convenience exports ───────────────────────────────────── */
 export function HSEmblem(props: Omit<HSLogoProps, "type">) {
+  markUsed("HSEmblem");
   return <HSLogo {...props} type="emblem" />;
 }
 export function HSLockup(props: Omit<HSLogoProps, "type">) {
+  markUsed("HSLockup");
   return <HSLogo {...props} type="lockup" />;
 }
 
@@ -430,6 +434,7 @@ export function HSHeartIcon({
   style,
   className,
 }: HSHeartIconProps) {
+  markUsed("HSHeartIcon");
   return (
     <svg
       width={size}
@@ -454,6 +459,7 @@ export interface HSSymbolOutlineIconProps {
 }
 
 export function HSSymbolOutlineIcon({ size = 24, style, className }: HSSymbolOutlineIconProps) {
+  markUsed("HSSymbolOutlineIcon");
   return (
     <svg
       width={size}

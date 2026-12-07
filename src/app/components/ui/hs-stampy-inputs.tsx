@@ -7,6 +7,7 @@ import { ImagePlus, Mic, ArrowUp, X } from "lucide-react";
 import { motion } from "motion/react";
 
 import { dmSans400, dmSans500, getRandomSuggestions } from "./hs-stampy-constants";
+import { markUsed } from "../../../usage";
 
 // ── Shared image attachment ───────────────────────────────────────────────
 
@@ -148,6 +149,7 @@ export function ChatHomeInput({
   onToggleMic,
   onSendImage,
 }: ChatHomeInputProps) {
+  markUsed("ChatHomeInput");
   const [localValue, setLocalValue] = useState("");
   const [localRecording, setLocalRecording] = useState(false);
   const { attachedImage, fileInputRef, openPicker, onFileChange, clear: clearImage } = useImageAttachment();
@@ -258,6 +260,7 @@ export function ChatConversationInput({
   onToggleMic,
   onSendImage,
 }: ChatConversationInputProps) {
+  markUsed("ChatConversationInput");
   const [localValue, setLocalValue] = useState("");
   const [isFocused, setIsFocused] = useState(false);
   const [localRecording, setLocalRecording] = useState(false);
@@ -374,6 +377,7 @@ export function OccasionSuggestions({
   onSelect,
   onClose,
 }: OccasionSuggestionsProps) {
+  markUsed("OccasionSuggestions");
   return (
     <div className="rounded-[var(--radius-2xl)] p-[var(--space-2)] w-full flex flex-col items-start" style={{ backgroundColor: "var(--color-brand-secondary-dim)" }}>
       <div className="flex gap-[var(--space-4)] items-start justify-end p-[var(--space-2)] relative shrink-0 w-full">

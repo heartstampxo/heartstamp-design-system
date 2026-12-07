@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Table primitive */
 
@@ -15,6 +16,7 @@ interface TblProps {
 }
 
 export function Tbl({ columns, rows }: TblProps) {
+  markUsed("Tbl");
   return (
     <div style={{ border: "1px solid var(--border)", borderRadius: "var(--radius-xl)", overflow: "hidden" }}>
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "var(--font-size-body-13)" }}>

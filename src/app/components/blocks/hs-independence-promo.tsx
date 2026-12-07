@@ -4,6 +4,7 @@ import type { PromoBandCard, PromoBandFeature, PromoBandBanner, PromoBandProps }
 import { PROMO_FEATURES, PROMO_CARD_IMAGES } from "./hs-promo-content";
 
 import flag from "../../../assets/promo/independence-flag.svg?url";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    INDEPENDENCE DAY PROMO — the seasonal band, dressed for the 4th of July.
@@ -107,6 +108,7 @@ export function IndependencePromo({
   bandPadding = INDEPENDENCE_PROMO_BAND_PADDING,
   ...rest
 }: IndependencePromoProps) {
+  markUsed("IndependencePromo");
   /* `heading` is the one prop that cannot default in the signature: `false`
      has to remove it, and `undefined` has to mean "the approved headline",
      which a default parameter cannot distinguish once it has fired. */

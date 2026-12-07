@@ -5,12 +5,14 @@ import { Drawer as DrawerPrimitive } from "vaul";
 import { XIcon } from "lucide-react";
 import { cn } from "./utils";
 import { Button } from "./button";
+import { markUsed } from "../../../usage";
 
 function Sheet({
   direction = "right",
   shouldScaleBackground = false,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
+  markUsed("Sheet");
   return (
     <DrawerPrimitive.Root
       data-slot="sheet"
@@ -24,12 +26,14 @@ function Sheet({
 function SheetTrigger({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Trigger>) {
+  markUsed("SheetTrigger");
   return <DrawerPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
 }
 
 function SheetClose({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Close>) {
+  markUsed("SheetClose");
   return <DrawerPrimitive.Close data-slot="sheet-close" {...props} />;
 }
 
@@ -64,6 +68,7 @@ function SheetContent({
    *  the fixed layers to resolve against it. */
   container?: HTMLElement | null;
 }) {
+  markUsed("SheetContent");
   return (
     <SheetPortal container={container}>
       <SheetOverlay />
@@ -103,6 +108,7 @@ function SheetContent({
 }
 
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("SheetHeader");
   return (
     <div
       data-slot="sheet-header"
@@ -113,6 +119,7 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("SheetFooter");
   return (
     <div
       data-slot="sheet-footer"
@@ -126,6 +133,7 @@ function SheetTitle({
   className,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Title>) {
+  markUsed("SheetTitle");
   return (
     <DrawerPrimitive.Title
       data-slot="sheet-title"
@@ -139,6 +147,7 @@ function SheetDescription({
   className,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Description>) {
+  markUsed("SheetDescription");
   return (
     <DrawerPrimitive.Description
       data-slot="sheet-description"

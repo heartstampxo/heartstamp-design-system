@@ -55,6 +55,12 @@ entry instead of making a second one.
 - No em dashes or en dashes. Use a comma, a full stop, or "to" for ranges.
 - Say what a user of the design system will notice, then any detail.
 
+## Rule: every component reports its usage
+
+Every exported component calls `markUsed("Name")` as the first line of its body, with its exported name. Import it from `src/usage.ts`. This feeds the live usage section of the health dashboard. It only adds the name to a list, so it is safe in server components and on the server. The beacon is on by default in apps (not on localhost); `configureUsage()` in `src/usage.ts` holds the options.
+
+`src/test/usage.test.tsx` fails if an exported component in `src/app/components/ui` or `src/app/components/blocks` is missing the call.
+
 ## Before you push
 
 ```bash

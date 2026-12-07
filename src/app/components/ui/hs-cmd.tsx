@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Search, Home, FileText, Plus, Upload, Trash2, Settings, Bell, LucideIcon } from "lucide-react";
+import { markUsed } from "../../../usage";
 
 interface CmdItem {
   icon: React.ReactElement<{ size?: number }>;
@@ -18,6 +19,7 @@ interface CmdProps {
 
 /* HeartStamp — Command palette primitive */
 export function Cmd({ placeholder = "Type a command…" }: CmdProps) {
+  markUsed("Cmd");
   const [q, setQ] = useState("");
   const cmds: CmdGroup[] = [
     {

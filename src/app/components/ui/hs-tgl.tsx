@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Toggle primitive */
 
@@ -9,6 +10,7 @@ interface TglProps {
 }
 
 export function Tgl({ pressed, onToggle, children }: TglProps) {
+  markUsed("Tgl");
   return (
     <button
       onClick={onToggle}

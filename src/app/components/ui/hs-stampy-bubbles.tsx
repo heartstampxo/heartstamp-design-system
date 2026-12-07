@@ -7,10 +7,12 @@ import { Loader2, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 import { dmSans400, bubbleBg, bubbleSpring, STYLE_OPTIONS } from "./hs-stampy-constants";
+import { markUsed } from "../../../usage";
 
 // ── Shared sub-components ──────────────────────────────────────────────────
 
 export function WorkingSpinner({ text = "Working on your request...", delay = 0 }: { text?: string; delay?: number }) {
+  markUsed("WorkingSpinner");
   return (
     <motion.div
       className="flex gap-[var(--space-2)] items-center shrink-0"
@@ -38,6 +40,7 @@ export function BubbleButton({
 }: {
   label: string; isUsed: boolean; onClick?: () => void; delay?: number;
 }) {
+  markUsed("BubbleButton");
   return (
     <motion.button
       initial={{ opacity: 0, y: 4, backgroundColor: "rgba(0,0,0,0)" }}
@@ -70,6 +73,7 @@ export function BubbleButton({
 // ── StyleCarousel ──────────────────────────────────────────────────────────
 
 export function StyleCarousel({ themeChoice, setThemeChoice }: { themeChoice: string | null; setThemeChoice: (s: string) => void }) {
+  markUsed("StyleCarousel");
   const scrollRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef(0);
   const touchStartScrollLeft = useRef(0);
@@ -135,6 +139,7 @@ export function StampyBubble({
   /** Per-button entrance stagger = index × buttonDelay (seconds). Defaults to 0. */
   buttonDelay?: number;
 }) {
+  markUsed("StampyBubble");
   return (
     <motion.div
       className="flex w-full justify-start shrink-0 pr-[56px]"
@@ -165,6 +170,7 @@ export function StampyBubble({
 }
 
 export function UserBubble({ text, delay }: { text: React.ReactNode; delay?: number }) {
+  markUsed("UserBubble");
   return (
     <motion.div
       className="flex w-full justify-end shrink-0 pl-[56px]"
@@ -189,6 +195,7 @@ export function UserImageBubble({
   text?: React.ReactNode;
   delay?: number;
 }) {
+  markUsed("UserImageBubble");
   return (
     <motion.div
       className="flex w-full justify-end shrink-0 pl-[56px]"

@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 import { HSLogo, useIsDark } from "./hs-logo";
 import { SOCIAL_PLATFORMS } from "./hs-social-icons";
 import lockupDark from "../../../assets/type=Lockup, color=brand, Theme=Dark.svg?url";
+import { markUsed } from "../../../usage";
 
 /* ─────────────────────────────────────────────────────────────
    hs-footer — HeartStamp website Footer (responsive)
@@ -116,6 +117,7 @@ interface FooterProps {
 
 /* ── Footer (responsive) ────────────────────────────────────── */
 export function Footer({ layout }: FooterProps = {}) {
+  markUsed("Footer");
   const ref = useRef<HTMLElement>(null);
   const isDark = useIsDark();
   const [autoWide, setAutoWide] = useState(true);
@@ -359,5 +361,7 @@ export function Footer({ layout }: FooterProps = {}) {
 }
 
 /* Convenience named exports for explicit layout */
-export function FooterDesktop() { return <Footer layout="desktop" />; }
-export function FooterMobile() { return <Footer layout="mobile" />; }
+export function FooterDesktop() {
+  markUsed("FooterDesktop"); return <Footer layout="desktop" />; }
+export function FooterMobile() {
+  markUsed("FooterMobile"); return <Footer layout="mobile" />; }

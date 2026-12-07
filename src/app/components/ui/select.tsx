@@ -9,22 +9,26 @@ import {
 } from "lucide-react";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Select({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Root>) {
+  markUsed("Select");
   return <SelectPrimitive.Root data-slot="select" {...props} />;
 }
 
 function SelectGroup({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Group>) {
+  markUsed("SelectGroup");
   return <SelectPrimitive.Group data-slot="select-group" {...props} />;
 }
 
 function SelectValue({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
+  markUsed("SelectValue");
   return <SelectPrimitive.Value data-slot="select-value" {...props} />;
 }
 
@@ -36,6 +40,7 @@ function SelectTrigger({
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
   size?: "sm" | "default";
 }) {
+  markUsed("SelectTrigger");
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
@@ -60,6 +65,7 @@ function SelectContent({
   position = "popper",
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+  markUsed("SelectContent");
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
@@ -93,6 +99,7 @@ function SelectLabel({
   className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Label>) {
+  markUsed("SelectLabel");
   return (
     <SelectPrimitive.Label
       data-slot="select-label"
@@ -107,6 +114,7 @@ function SelectItem({
   children,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Item>) {
+  markUsed("SelectItem");
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
@@ -130,6 +138,7 @@ function SelectSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Separator>) {
+  markUsed("SelectSeparator");
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
@@ -143,6 +152,7 @@ function SelectScrollUpButton({
   className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.ScrollUpButton>) {
+  markUsed("SelectScrollUpButton");
   return (
     <SelectPrimitive.ScrollUpButton
       data-slot="select-scroll-up-button"
@@ -161,6 +171,7 @@ function SelectScrollDownButton({
   className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.ScrollDownButton>) {
+  markUsed("SelectScrollDownButton");
   return (
     <SelectPrimitive.ScrollDownButton
       data-slot="select-scroll-down-button"

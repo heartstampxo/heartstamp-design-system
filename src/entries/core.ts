@@ -44,3 +44,4 @@ export * from '../app/components/ui/textarea';
 export * from '../app/components/ui/toggle-group';
 export * from '../app/components/ui/toggle';
 export * from '../app/components/ui/tooltip';
+export { configureUsage, type UsageConfig } from '../usage';

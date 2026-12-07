@@ -4,6 +4,7 @@ import * as React from "react";
 import * as RechartsPrimitive from "recharts";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const;
@@ -46,6 +47,7 @@ function ChartContainer({
     typeof RechartsPrimitive.ResponsiveContainer
   >["children"];
 }) {
+  markUsed("ChartContainer");
   const uniqueId = React.useId();
   const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`;
 
@@ -70,6 +72,7 @@ function ChartContainer({
 }
 
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
+  markUsed("ChartStyle");
   const colorConfig = Object.entries(config).filter(
     ([, config]) => config.theme || config.color,
   );
@@ -126,6 +129,7 @@ function ChartTooltipContent({
     nameKey?: string;
     labelKey?: string;
   }) {
+  markUsed("ChartTooltipContent");
   const { config } = useChart();
 
   const tooltipLabel = React.useMemo(() => {
@@ -261,6 +265,7 @@ function ChartLegendContent({
     hideIcon?: boolean;
     nameKey?: string;
   }) {
+  markUsed("ChartLegendContent");
   const { config } = useChart();
 
   if (!payload?.length) {

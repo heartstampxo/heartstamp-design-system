@@ -4,6 +4,7 @@ import { HSHeartIcon, HSSymbolOutlineIcon } from "./hs-logo";
 import { Sep } from "./hs-sep";
 import { Btn } from "./btn";
 import { EASE, AnimatedCount } from "./hs-motion-utils";
+import { markUsed } from "../../../usage";
 
 function formatCount(n: number): string {
   if (n >= 1000) return `${n / 1000}k`;
@@ -81,6 +82,7 @@ export function WalletCard({
   style,
   className,
 }: WalletCardProps) {
+  markUsed("WalletCard");
   return (
     <motion.div
       initial={{ opacity: 0, y: 16, scale: 0.97 }}
@@ -348,6 +350,7 @@ export function WalletPromoCard({
   style,
   className,
 }: WalletPromoCardProps) {
+  markUsed("WalletPromoCard");
   return (
     <motion.div
       initial={{ opacity: 0, y: 16, scale: 0.97 }}

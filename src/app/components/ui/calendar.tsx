@@ -6,6 +6,7 @@ import { DayPicker } from "react-day-picker";
 
 import { cn } from "./utils";
 import { buttonVariants } from "./button";
+import { markUsed } from "../../../usage";
 
 function Calendar({
   className,
@@ -13,6 +14,7 @@ function Calendar({
   showOutsideDays = true,
   ...props
 }: React.ComponentProps<typeof DayPicker>) {
+  markUsed("Calendar");
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}

@@ -2,6 +2,7 @@ import * as React from "react";
 import { useInjectedStyle, cssMin } from "../ui/hs-style-inject";
 import { useRevealCascade } from "../ui/hs-reveal";
 import { safeHref, backgroundImage } from "../ui/hs-url";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    PROMO BAND — the seasonal marketing band, without a season.
@@ -668,6 +669,7 @@ export function PromoBand({
   className,
   style,
 }: PromoBandProps) {
+  markUsed("PromoBand");
   useInjectedStyle("hs-xpromo", PROMO_CSS_MIN);
   const rootRef = React.useRef<HTMLDivElement>(null);
   /* Re-arm the cascade when the content itself changes, not just on mount —

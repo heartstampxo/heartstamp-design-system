@@ -4,6 +4,7 @@ import type { PromoBandCard, PromoBandFeature, PromoBandBanner, PromoBandProps }
 import { PROMO_FEATURES, PROMO_CARD_IMAGES } from "./hs-promo-content";
 
 import topBand from "../../../assets/promo/valentines-top-band.svg?url";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    VALENTINE'S DAY PROMO — the seasonal band, dressed for February.
@@ -83,6 +84,7 @@ export function ValentinesPromo({
   bandPadding = VALENTINES_PROMO_BAND_PADDING,
   ...rest
 }: ValentinesPromoProps) {
+  markUsed("ValentinesPromo");
   /* `heading` is the one prop that cannot default in the signature: `false`
      has to remove it, and `undefined` has to mean "the approved headline",
      which a default parameter cannot distinguish once it has fired. */

@@ -4,6 +4,7 @@ import type { PromoBandCard, PromoBandFeature, PromoBandBanner, PromoBandProps }
 import { PROMO_FEATURES, PROMO_CARD_IMAGES } from "./hs-promo-content";
 
 import topBand from "../../../assets/promo/new-year-top-band.svg?url";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    NEW YEAR PROMO — the seasonal band, dressed for midnight.
@@ -84,6 +85,7 @@ export function NewYearPromo({
   bandPadding = NEW_YEAR_PROMO_BAND_PADDING,
   ...rest
 }: NewYearPromoProps) {
+  markUsed("NewYearPromo");
   /* `heading` is the one prop that cannot default in the signature: `false`
      has to remove it, and `undefined` has to mean "the approved headline",
      which a default parameter cannot distinguish once it has fired. */

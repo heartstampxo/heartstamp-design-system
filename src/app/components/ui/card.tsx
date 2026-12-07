@@ -1,8 +1,10 @@
 import * as React from "react";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Card({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("Card");
   return (
     <div
       data-slot="card"
@@ -16,6 +18,7 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("CardHeader");
   return (
     <div
       data-slot="card-header"
@@ -29,6 +32,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("CardTitle");
   return (
     <h4
       data-slot="card-title"
@@ -39,6 +43,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("CardDescription");
   return (
     <p
       data-slot="card-description"
@@ -49,6 +54,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardAction({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("CardAction");
   return (
     <div
       data-slot="card-action"
@@ -62,6 +68,7 @@ function CardAction({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("CardContent");
   return (
     <div
       data-slot="card-content"
@@ -72,6 +79,7 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("CardFooter");
   return (
     <div
       data-slot="card-footer"

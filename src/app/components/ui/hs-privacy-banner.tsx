@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useInjectedStyle, cssMin } from "./hs-style-inject";
 import { Swt } from "./hs-swt";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    PRIVACY BANNER — the cookie consent card.
@@ -346,6 +347,7 @@ export function PrivacyBanner({
   className,
   style,
 }: PrivacyBannerProps) {
+  markUsed("PrivacyBanner");
   useInjectedStyle("hs-ckbar", BANNER_CSS_MIN);
   const controlled = open !== undefined;
   const [mounted, setMounted] = React.useState(controlled ? open : false);

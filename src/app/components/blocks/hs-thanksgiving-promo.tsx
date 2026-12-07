@@ -4,6 +4,7 @@ import type { PromoBandCard, PromoBandFeature, PromoBandBanner, PromoBandProps }
 import { PROMO_FEATURES, PROMO_CARD_IMAGES } from "./hs-promo-content";
 
 import bandStrip from "../../../assets/promo/thanksgiving-pixel-band.svg?url";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    THANKSGIVING PROMO — the seasonal band, dressed for Thanksgiving.
@@ -96,6 +97,7 @@ export function ThanksgivingPromo({
   bandPadding = THANKSGIVING_PROMO_BAND_PADDING,
   ...rest
 }: ThanksgivingPromoProps) {
+  markUsed("ThanksgivingPromo");
   /* `heading` is the one prop that cannot default in the signature: `false`
      has to remove it, and `undefined` has to mean "the approved headline",
      which a default parameter cannot distinguish once it has fired. */

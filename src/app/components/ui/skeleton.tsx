@@ -1,6 +1,8 @@
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("Skeleton");
   return (
     <div
       data-slot="skeleton"

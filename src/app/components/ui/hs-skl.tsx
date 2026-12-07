@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Skeleton primitive */
 
@@ -7,6 +8,7 @@ interface SklProps {
 }
 
 export function Skl({ style }: SklProps) {
+  markUsed("Skl");
   return (
     <div
       style={{

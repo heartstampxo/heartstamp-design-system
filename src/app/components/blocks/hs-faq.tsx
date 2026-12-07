@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useInjectedStyle, cssMin } from "../ui/hs-style-inject";
 import { useRevealCascade } from "../ui/hs-reveal";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    FAQ — the marketing site's question list, and the accordion inside it.
@@ -301,6 +302,7 @@ export function FaqAccordion({
   className,
   style,
 }: FaqAccordionProps) {
+  markUsed("FaqAccordion");
   useInjectedStyle("hs-faq", FAQ_CSS_MIN);
   const [inner, setInner] = React.useState<number | null>(defaultOpenIndex);
   const controlled = openIndex !== undefined;
@@ -392,6 +394,7 @@ export function FaqBlock({
   className,
   style,
 }: FaqBlockProps) {
+  markUsed("FaqBlock");
   useInjectedStyle("hs-faq", FAQ_CSS_MIN);
   const rootRef = React.useRef<HTMLDivElement>(null);
   useRevealCascade(rootRef, reveal, [groups, dividers]);

@@ -4,6 +4,7 @@ import { cva } from "class-variance-authority";
 import { ChevronDownIcon } from "lucide-react";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function NavigationMenu({
   className,
@@ -13,6 +14,7 @@ function NavigationMenu({
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Root> & {
   viewport?: boolean;
 }) {
+  markUsed("NavigationMenu");
   return (
     <NavigationMenuPrimitive.Root
       data-slot="navigation-menu"
@@ -33,6 +35,7 @@ function NavigationMenuList({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.List>) {
+  markUsed("NavigationMenuList");
   return (
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
@@ -49,6 +52,7 @@ function NavigationMenuItem({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Item>) {
+  markUsed("NavigationMenuItem");
   return (
     <NavigationMenuPrimitive.Item
       data-slot="navigation-menu-item"
@@ -67,6 +71,7 @@ function NavigationMenuTrigger({
   children,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Trigger>) {
+  markUsed("NavigationMenuTrigger");
   return (
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
@@ -86,6 +91,7 @@ function NavigationMenuContent({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Content>) {
+  markUsed("NavigationMenuContent");
   return (
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
@@ -103,6 +109,7 @@ function NavigationMenuViewport({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Viewport>) {
+  markUsed("NavigationMenuViewport");
   return (
     <div
       className={cn(
@@ -125,6 +132,7 @@ function NavigationMenuLink({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Link>) {
+  markUsed("NavigationMenuLink");
   return (
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
@@ -141,6 +149,7 @@ function NavigationMenuIndicator({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Indicator>) {
+  markUsed("NavigationMenuIndicator");
   return (
     <NavigationMenuPrimitive.Indicator
       data-slot="navigation-menu-indicator"

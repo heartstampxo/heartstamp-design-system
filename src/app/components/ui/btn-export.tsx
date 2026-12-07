@@ -24,6 +24,7 @@
  */
 
 import React, { useState } from "react";
+import { markUsed } from "../../../usage";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    TOKEN DEFAULTS
@@ -32,6 +33,7 @@ import React, { useState } from "react";
    (these are :root fallbacks only).
 ───────────────────────────────────────────────────────────────────────────── */
 export function BtnTokens() {
+  markUsed("BtnTokens");
   return (
     <style>{`
       :root {
@@ -111,6 +113,7 @@ export function Btn({
   style,
   type = "button",
 }: BtnProps) {
+  markUsed("Btn");
   const [hovered, setHovered] = useState(false);
 
   const hoverMap: Record<string, React.CSSProperties> = {

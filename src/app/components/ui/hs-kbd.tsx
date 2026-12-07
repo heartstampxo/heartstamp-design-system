@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 /* ─────────────────────────────────────────────────────────────
    hs-kbd — HeartStamp Keyboard component
@@ -14,6 +15,7 @@ interface KbdProps {
 
 /** Single keyboard key */
 export function Kbd({ children, style }: KbdProps) {
+  markUsed("Kbd");
   return (
     <kbd
       style={{
@@ -48,6 +50,7 @@ interface KbdGroupProps {
 
 /** Groups multiple Kbd keys with a separator */
 export function KbdGroup({ children, separator = "+", style }: KbdGroupProps) {
+  markUsed("KbdGroup");
   const keys = React.Children.toArray(children);
 
   return (

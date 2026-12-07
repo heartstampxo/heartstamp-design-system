@@ -15,6 +15,7 @@ import batSmall from "../../../assets/promo/halloween/bat-small.svg?url";
 import web115 from "../../../assets/promo/halloween/web-115.svg?url";
 import web157 from "../../../assets/promo/halloween/web-157.svg?url";
 import web163 from "../../../assets/promo/halloween/web-163.svg?url";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    HALLOWEEN PROMO — the seasonal band, dressed for October.
@@ -121,6 +122,7 @@ export function HalloweenPromo({
   bandPadding = HALLOWEEN_PROMO_BAND_PADDING,
   ...rest
 }: HalloweenPromoProps) {
+  markUsed("HalloweenPromo");
   /* `heading` is the one prop that cannot default in the signature: `false`
      has to remove it, and `undefined` has to mean "the approved headline",
      which a default parameter cannot distinguish once it has fired. */

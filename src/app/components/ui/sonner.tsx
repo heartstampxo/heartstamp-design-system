@@ -2,8 +2,10 @@
 
 import { useTheme } from "next-themes";
 import { Toaster as Sonner, ToasterProps } from "sonner";
+import { markUsed } from "../../../usage";
 
 const Toaster = ({ ...props }: ToasterProps) => {
+  markUsed("Toaster");
   const { theme = "system" } = useTheme();
 
   return (

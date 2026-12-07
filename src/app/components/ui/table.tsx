@@ -3,8 +3,10 @@
 import * as React from "react";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
+  markUsed("Table");
   return (
     <div
       data-slot="table-container"
@@ -20,6 +22,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
 }
 
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
+  markUsed("TableHeader");
   return (
     <thead
       data-slot="table-header"
@@ -30,6 +33,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
 }
 
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
+  markUsed("TableBody");
   return (
     <tbody
       data-slot="table-body"
@@ -40,6 +44,7 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
 }
 
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
+  markUsed("TableFooter");
   return (
     <tfoot
       data-slot="table-footer"
@@ -53,6 +58,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
 }
 
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+  markUsed("TableRow");
   return (
     <tr
       data-slot="table-row"
@@ -66,6 +72,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
 }
 
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+  markUsed("TableHead");
   return (
     <th
       data-slot="table-head"
@@ -79,6 +86,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
 }
 
 function TableCell({ className, ...props }: React.ComponentProps<"td">) {
+  markUsed("TableCell");
   return (
     <td
       data-slot="table-cell"
@@ -95,6 +103,7 @@ function TableCaption({
   className,
   ...props
 }: React.ComponentProps<"caption">) {
+  markUsed("TableCaption");
   return (
     <caption
       data-slot="table-caption"

@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Separator primitive */
 
@@ -8,6 +9,7 @@ interface SepProps {
 }
 
 export function Sep({ orientation = "horizontal", style }: SepProps) {
+  markUsed("Sep");
   return (
     <div
       style={{

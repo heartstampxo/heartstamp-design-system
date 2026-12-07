@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import { Sep } from "./hs-sep";
+import { markUsed } from "../../../usage";
 
 interface AccItem {
   title: React.ReactNode;
@@ -26,6 +27,7 @@ interface AccProps {
    - variant    : "default" | "ghost" — ghost removes card border/radius for inline use (e.g. sidebar)
 */
 export function Acc({ items, multiple = false, collapsible = true, defaultOpen = [], variant = "default" }: AccProps) {
+  markUsed("Acc");
   const [openSet, setOpenSet] = useState<Set<number>>(new Set(defaultOpen));
 
   useEffect(() => {

@@ -4,6 +4,7 @@ import {
   Link, Link2, Share2, Smile,
 } from "lucide-react";
 import { CONTROL_CLASS, ControlStyles, FILL_ACTIVE, FONT_BODY, SUBTLE_BORDER } from "./hs-popover-kit";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    HeartStamp — Formatting Toolbar
@@ -218,6 +219,7 @@ export function FmtToolbar({
   style,
   className,
 }: FmtToolbarProps) {
+  markUsed("FmtToolbar");
   const rootRef = useRef<HTMLDivElement>(null);
   const [focusIndex, setFocusIndex] = useState(0);
 

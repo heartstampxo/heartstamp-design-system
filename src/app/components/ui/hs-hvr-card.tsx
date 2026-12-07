@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { markUsed } from "../../../usage";
 
 interface HvrCardProps {
   trigger: React.ReactNode;
@@ -6,6 +7,7 @@ interface HvrCardProps {
 }
 
 export function HvrCard({ trigger, children }: HvrCardProps) {
+  markUsed("HvrCard");
   const [show, setShow] = useState(false);
   return (
     <div

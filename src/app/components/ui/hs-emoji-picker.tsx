@@ -6,6 +6,7 @@ import {
   CONTROL_CLASS, ControlStyles, FONT_BODY, FONT_EMOJI, PLACEHOLDER_CLASS,
   PlaceholderStyle, SUBTLE_BORDER, panelShell,
 } from "./hs-popover-kit";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    HeartStamp — Emoji Picker
@@ -176,6 +177,7 @@ export function EmojiPicker({
   style,
   className,
 }: EmojiPickerProps) {
+  markUsed("EmojiPicker");
   const bodyRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const [query, setQuery] = useState("");

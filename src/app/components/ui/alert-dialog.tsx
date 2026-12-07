@@ -5,16 +5,19 @@ import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
 
 import { cn } from "./utils";
 import { buttonVariants } from "./button";
+import { markUsed } from "../../../usage";
 
 function AlertDialog({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
+  markUsed("AlertDialog");
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;
 }
 
 function AlertDialogTrigger({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
+  markUsed("AlertDialogTrigger");
   return (
     <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
   );
@@ -23,6 +26,7 @@ function AlertDialogTrigger({
 function AlertDialogPortal({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Portal>) {
+  markUsed("AlertDialogPortal");
   return (
     <AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props} />
   );
@@ -32,6 +36,7 @@ function AlertDialogOverlay({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Overlay>) {
+  markUsed("AlertDialogOverlay");
   return (
     <AlertDialogPrimitive.Overlay
       data-slot="alert-dialog-overlay"
@@ -48,6 +53,7 @@ function AlertDialogContent({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
+  markUsed("AlertDialogContent");
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
@@ -67,6 +73,7 @@ function AlertDialogHeader({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  markUsed("AlertDialogHeader");
   return (
     <div
       data-slot="alert-dialog-header"
@@ -80,6 +87,7 @@ function AlertDialogFooter({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  markUsed("AlertDialogFooter");
   return (
     <div
       data-slot="alert-dialog-footer"
@@ -96,6 +104,7 @@ function AlertDialogTitle({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
+  markUsed("AlertDialogTitle");
   return (
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
@@ -109,6 +118,7 @@ function AlertDialogDescription({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
+  markUsed("AlertDialogDescription");
   return (
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
@@ -122,6 +132,7 @@ function AlertDialogAction({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Action>) {
+  markUsed("AlertDialogAction");
   return (
     <AlertDialogPrimitive.Action
       className={cn(buttonVariants(), className)}
@@ -134,6 +145,7 @@ function AlertDialogCancel({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Cancel>) {
+  markUsed("AlertDialogCancel");
   return (
     <AlertDialogPrimitive.Cancel
       className={cn(buttonVariants({ variant: "outline" }), className)}

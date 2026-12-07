@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "motion/react";
 import { Sep } from "./hs-sep";
 import { EASE, AnimatedCount } from "./hs-motion-utils";
+import { markUsed } from "../../../usage";
 
 /* ── Types ─────────────────────────────────────────────────── */
 
@@ -55,6 +56,7 @@ export function ContentCard({
   style,
   className,
 }: ContentCardProps) {
+  markUsed("ContentCard");
   return (
     <motion.div
       initial={{ opacity: 0, y: 16, scale: 0.97 }}

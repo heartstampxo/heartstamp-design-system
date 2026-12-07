@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 interface CrdProps {
   children: React.ReactNode;
@@ -6,6 +7,7 @@ interface CrdProps {
 }
 
 export function Crd({ children, style }: CrdProps) {
+  markUsed("Crd");
   return (
     <div
       style={{
@@ -22,6 +24,7 @@ export function Crd({ children, style }: CrdProps) {
 }
 
 export function CrdHeader({ children }: { children: React.ReactNode }) {
+  markUsed("CrdHeader");
   return (
     <div style={{ padding: "var(--space-4) var(--space-5)", borderBottom: "1px solid var(--border)" }}>
       {children}
@@ -30,10 +33,12 @@ export function CrdHeader({ children }: { children: React.ReactNode }) {
 }
 
 export function CrdBody({ children }: { children: React.ReactNode }) {
+  markUsed("CrdBody");
   return <div style={{ padding: "var(--space-4) var(--space-5)" }}>{children}</div>;
 }
 
 export function CrdFooter({ children }: { children: React.ReactNode }) {
+  markUsed("CrdFooter");
   return (
     <div
       style={{
@@ -48,6 +53,7 @@ export function CrdFooter({ children }: { children: React.ReactNode }) {
 }
 
 export function CrdTitle({ children }: { children: React.ReactNode }) {
+  markUsed("CrdTitle");
   return (
     <div style={{ fontWeight: "var(--font-weight-label-sb-15)" as React.CSSProperties["fontWeight"], fontSize: "var(--font-size-body-15)", color: "var(--fg)", marginBottom: "var(--space-1)" }}>
       {children}
@@ -56,5 +62,6 @@ export function CrdTitle({ children }: { children: React.ReactNode }) {
 }
 
 export function CrdDesc({ children }: { children: React.ReactNode }) {
+  markUsed("CrdDesc");
   return <div style={{ fontSize: "var(--font-size-label-12)", color: "var(--muted-fg)" }}>{children}</div>;
 }

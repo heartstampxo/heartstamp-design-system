@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Progress primitive */
 
@@ -14,6 +15,7 @@ interface PrgProps {
 }
 
 export function Prg({ value, style, fillTransition = "width .3s" }: PrgProps) {
+  markUsed("Prg");
   return (
     <div
       style={{

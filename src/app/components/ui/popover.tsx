@@ -4,16 +4,19 @@ import * as React from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Popover({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
+  markUsed("Popover");
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;
 }
 
 function PopoverTrigger({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
+  markUsed("PopoverTrigger");
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
 }
 
@@ -23,6 +26,7 @@ function PopoverContent({
   sideOffset = 4,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
+  markUsed("PopoverContent");
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
@@ -42,6 +46,7 @@ function PopoverContent({
 function PopoverAnchor({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Anchor>) {
+  markUsed("PopoverAnchor");
   return <PopoverPrimitive.Anchor data-slot="popover-anchor" {...props} />;
 }
 

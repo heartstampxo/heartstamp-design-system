@@ -4,6 +4,7 @@ import * as React from "react";
 import * as SliderPrimitive from "@radix-ui/react-slider";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Slider({
   className,
@@ -13,6 +14,7 @@ function Slider({
   max = 100,
   ...props
 }: React.ComponentProps<typeof SliderPrimitive.Root>) {
+  markUsed("Slider");
   const _values = React.useMemo(
     () =>
       Array.isArray(value)

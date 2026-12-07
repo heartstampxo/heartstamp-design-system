@@ -4,6 +4,7 @@ import type { PromoBandCard, PromoBandFeature, PromoBandBanner, PromoBandProps }
 import { PROMO_FEATURES, PROMO_CARD_IMAGES } from "./hs-promo-content";
 
 import bandTile from "../../../assets/promo/xmas-pixel-band-tile.svg?url";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    CHRISTMAS PROMO — the "Christmas in July" marketing band.
@@ -76,6 +77,7 @@ export function ChristmasPromo({
   bandPadding = CHRISTMAS_PROMO_BAND_PADDING,
   ...rest
 }: ChristmasPromoProps) {
+  markUsed("ChristmasPromo");
   /* `heading` is the one prop that cannot default in the signature: `false`
      has to remove it, and `undefined` has to mean "the approved headline",
      which a default parameter cannot distinguish once it has fired. */

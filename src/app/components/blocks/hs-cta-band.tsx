@@ -2,6 +2,7 @@ import * as React from "react";
 import { useInjectedStyle, cssMin } from "../ui/hs-style-inject";
 import { Btn } from "../ui/btn";
 import letterboxPhoto from "../../../assets/showcase/letterbox-photo.webp";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    CTA BAND — the closing call to action, above the footer.
@@ -202,6 +203,7 @@ export function CtaBand({
   className,
   style,
 }: CtaBandProps) {
+  markUsed("CtaBand");
   useInjectedStyle("hs-ctaband", CTA_CSS_MIN);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const [shown, setShown] = React.useState(!reveal);

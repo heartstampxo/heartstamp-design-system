@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useInjectedStyle, cssMin } from "../ui/hs-style-inject";
 import { safeHref } from "../ui/hs-url";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ANNOUNCEMENT BAR — the offer strip that runs above the navigation.
@@ -162,6 +163,7 @@ export function AnnouncementBar({
   className,
   style,
 }: AnnouncementBarProps) {
+  markUsed("AnnouncementBar");
   useInjectedStyle("hs-annbar", BAR_CSS_MIN);
   const [closed, setClosed] = React.useState(false);
   if (hidden || closed) return null;

@@ -4,6 +4,7 @@ import { PopoverNotch } from "./hs-popover-notch";
 import {
   FONT_BODY, SUBTLE_BORDER, PLACEHOLDER_CLASS, PlaceholderStyle, panelShell,
 } from "./hs-popover-kit";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    HeartStamp — Link Editor
@@ -136,6 +137,7 @@ export function LinkEditor({
   style,
   className,
 }: LinkEditorProps) {
+  markUsed("LinkEditor");
   const uid = useId();
   const textId = `${uid}-text`;
   const urlId = `${uid}-url`;

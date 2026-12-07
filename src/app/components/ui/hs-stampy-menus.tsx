@@ -16,6 +16,7 @@ import { CHECKMARK_PATH } from "./hs-chat-svg";
 import type {
   OverflowPage, ChecklistPage, TemplateCard, ActionMenuConfig,
 } from "./hs-chat-types";
+import { markUsed } from "../../../usage";
 
 // ── Shared primitives ──────────────────────────────────────────────────────
 
@@ -236,6 +237,7 @@ export function OverflowMenu({
   /** Copy for the Skip button, so consumers can localise it. */
   skipLabel?: string;
 }) {
+  markUsed("OverflowMenu");
   const totalPages = pages.length;
   const [page, setPage] = useState(1);
   const [selectedLabels, setSelectedLabels] = useState<string[]>([]);
@@ -333,6 +335,7 @@ export function ChecklistOverflowMenu({
   /** Copy for the Send button, so consumers can localise it. */
   sendLabel?: string;
 }) {
+  markUsed("ChecklistOverflowMenu");
   const [page, setPage] = useState(0);
   const totalPages = checklistPages.length;
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -453,6 +456,7 @@ export function TemplateOverflowMenu({
   /** Copy for the Skip button, so consumers can localise it. */
   skipLabel?: string;
 }) {
+  markUsed("TemplateOverflowMenu");
   const CARDS_PER_PAGE = 2;
   const totalPages = Math.ceil(cards.length / CARDS_PER_PAGE);
   const [page, setPage] = useState(1);
@@ -546,6 +550,7 @@ export function ActionOverflowMenu({
   isLoadingGenerate?: boolean;
   generateButtonLabel?: string;
 }) {
+  markUsed("ActionOverflowMenu");
   return (
     <div
       className="flex flex-col gap-[var(--space-4)] items-start py-[var(--space-3)] relative rounded-[var(--radius-2xl)] w-full"
@@ -595,6 +600,7 @@ export function ActionOverflowMenuList({
   isLoadingGenerate?: boolean;
   generateButtonLabel?: string;
 }) {
+  markUsed("ActionOverflowMenuList");
   const adjustHeader = config.adjustHeader ?? "Or, want to make changes?";
   const items = config.adjustItems ?? [];
 
@@ -664,6 +670,7 @@ export function ActionChecklistOverflowMenu({
   isLoadingGenerate?: boolean;
   generateButtonLabel?: string;
 }) {
+  markUsed("ActionChecklistOverflowMenu");
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
   // Derived outside a setSelected updater — see the note in ChecklistOverflowMenu.
@@ -854,6 +861,7 @@ export function SignupOverflowMenu({
   onTerms?: () => void;
   onPrivacy?: () => void;
 }) {
+  markUsed("SignupOverflowMenu");
   const [mode, setMode] = useState<"signup" | "signin" | "email">("signup");
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
@@ -1019,6 +1027,7 @@ export function OTPOverflowMenu({
   onPrivacy?: () => void;
   loading?: boolean;
 }) {
+  markUsed("OTPOverflowMenu");
   const [code, setCode] = useState("");
   const [verifying, setVerifying] = useState(false);
 

@@ -7,6 +7,7 @@ import {
 import { Avt } from "./hs-avt";
 import { HSLockup, useIsDark } from "./hs-logo";
 import { DARK_THEME, LIGHT_THEME } from "../../theme";
+import { markUsed } from "../../../usage";
 
 /* ── Shared styles ─────────────────────────────────────────────────────── */
 const pnItemStyle: React.CSSProperties = {
@@ -41,6 +42,7 @@ export function PnNavRow({
   badge?: React.ReactNode;
   size?: "default" | "sm";
 }) {
+  markUsed("PnNavRow");
   const smStyle: React.CSSProperties = size === "sm"
     ? { fontSize: "var(--font-size-label-15)", padding: "var(--space-1-5) var(--space-4)", borderRadius: "var(--radius-md)" }
     : {};
@@ -66,6 +68,7 @@ export function PnNavRow({
 }
 
 export function PnSignOutRow() {
+  markUsed("PnSignOutRow");
   return (
     <motion.button
       style={{ ...pnItemStyle }}
@@ -100,6 +103,7 @@ const LANGUAGES: [Language, string][] = [
 ];
 
 export function PnThemeRow({ theme, setTheme }: { theme: Theme; setTheme: (t: Theme) => void }) {
+  markUsed("PnThemeRow");
   return (
     <div style={{ ...pnItemStyle, cursor: "default" }}>
       <span style={{ color: "var(--color-text-secondary)", display: "flex", flexShrink: 0, width: "var(--space-4)", height: "var(--space-4)", alignItems: "center", justifyContent: "center" }}><BrightnessIcon size={16} /></span>
@@ -126,9 +130,11 @@ export function PnThemeRow({ theme, setTheme }: { theme: Theme; setTheme: (t: Th
   );
 }
 
-export function PnDivider() { return <div style={{ height: 1, background: "var(--color-element-subtle)" }} />; }
+export function PnDivider() {
+  markUsed("PnDivider"); return <div style={{ height: 1, background: "var(--color-element-subtle)" }} />; }
 
 export function PnLanguageRow({ language, setLanguage }: { language: Language; setLanguage: (l: Language) => void }) {
+  markUsed("PnLanguageRow");
   return (
     <div style={{ ...pnItemStyle, cursor: "default" }}>
       <span style={{ color: "var(--color-text-secondary)", display: "flex", flexShrink: 0, width: "var(--space-4)", height: "var(--space-4)", alignItems: "center", justifyContent: "center" }}>
@@ -162,6 +168,7 @@ export function PnLanguageRow({ language, setLanguage }: { language: Language; s
 }
 
 export function PnUserHeader() {
+  markUsed("PnUserHeader");
   return (
     <div style={{ padding: "var(--space-4)", display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
       <Avt size={40} src="https://i.pravatar.cc/80?img=68" fallback="JW" />
@@ -175,6 +182,7 @@ export function PnUserHeader() {
 
 /* ── Desktop & Mobile ──────────────────────────────────────────────────── */
 export function ProfileNavDesktop({ theme, setTheme }: { theme: Theme; setTheme: (t: Theme) => void }) {
+  markUsed("ProfileNavDesktop");
   const [language, setLanguage] = useState<Language>("en");
   const sysIsDark = useIsDark();
   const themeVars: React.CSSProperties = theme === "dark" ? DARK_THEME : theme === "light" ? LIGHT_THEME : (sysIsDark ? DARK_THEME : LIGHT_THEME);
@@ -209,6 +217,7 @@ export function ProfileNavDesktop({ theme, setTheme }: { theme: Theme; setTheme:
 }
 
 export function ProfileNavMobile({ theme, setTheme, onClose }: { theme: Theme; setTheme: (t: Theme) => void; onClose?: () => void }) {
+  markUsed("ProfileNavMobile");
   const [language, setLanguage] = useState<Language>("en");
   const sysIsDark = useIsDark();
   const themeVars: React.CSSProperties = theme === "dark" ? DARK_THEME : theme === "light" ? LIGHT_THEME : (sysIsDark ? DARK_THEME : LIGHT_THEME);

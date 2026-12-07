@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Calendar mini primitive */
 export function CalMini() {
+  markUsed("CalMini");
   const now = new Date();
   const [month, setMonth] = useState(now.getMonth());
   const [year, setYear]   = useState(now.getFullYear());

@@ -1,5 +1,6 @@
 import React from "react";
 import { X } from "lucide-react";
+import { markUsed } from "../../../usage";
 
 interface DlgProps {
   open: boolean;
@@ -10,6 +11,7 @@ interface DlgProps {
 }
 
 export function Dlg({ open, onClose, title, children, footer }: DlgProps) {
+  markUsed("Dlg");
   if (!open) return null;
   return (
     <div

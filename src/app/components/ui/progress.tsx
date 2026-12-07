@@ -4,12 +4,14 @@ import * as React from "react";
 import * as ProgressPrimitive from "@radix-ui/react-progress";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Progress({
   className,
   value,
   ...props
 }: React.ComponentProps<typeof ProgressPrimitive.Root>) {
+  markUsed("Progress");
   return (
     <ProgressPrimitive.Root
       data-slot="progress"

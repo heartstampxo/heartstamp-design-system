@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Check } from "lucide-react";
+import { markUsed } from "../../../usage";
 
 interface CbxProps {
   checked?: boolean;
@@ -16,6 +17,7 @@ interface CbxProps {
    Supports both controlled (checked + onChange) and
    uncontrolled (defaultChecked) usage patterns. */
 export function Cbx({ checked, defaultChecked, onChange, onCheckedChange, label, disabled, id, style }: CbxProps) {
+  markUsed("Cbx");
   const [internal, setInternal] = useState<boolean>(defaultChecked ?? false);
 
   const isControlled = checked !== undefined;

@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { ChevronLeft, ChevronRight, Info, UserRoundPlus, PenLine, Gift, Mail, Eye } from "lucide-react";
 import { Btn } from "./btn";
+import { markUsed } from "../../../usage";
 
 /* ─────────────────────────────────────────────────────────────
    Stepper — HeartStamp multi-step progress indicator
@@ -31,6 +32,7 @@ export interface StepperProps {
 }
 
 export function Stepper({ steps, activeStep, onStepChange, variant = "mobile" }: StepperProps) {
+  markUsed("Stepper");
   /* mobile: icon-circle indicators connected by hairlines */
   if (variant === "mobile") {
     return (
@@ -119,6 +121,7 @@ export interface HorizontalSwapStepperProps {
 }
 
 export function HorizontalSwapStepper({ steps, activeStep, onStepChange }: HorizontalSwapStepperProps) {
+  markUsed("HorizontalSwapStepper");
   const trackRef = useRef<HTMLDivElement>(null);
   const startX   = useRef<number | null>(null);
 

@@ -1,5 +1,6 @@
 import React from "react";
 import { X } from "lucide-react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Sheet (side-drawer) primitive */
 
@@ -28,6 +29,7 @@ const BORDER: Record<SheetSide, React.CSSProperties> = {
 };
 
 export function Sht({ open, onClose, side = "right", title, children }: ShtProps) {
+  markUsed("Sht");
   if (!open) return null;
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 999 }}>

@@ -4,6 +4,7 @@ import stampyImg from "../../../assets/stampy/stampy-right-mascot.webp";
 import { Btn } from "./btn";
 import { HSEmblem } from "./hs-logo";
 import { Sep } from "./hs-sep";
+import { markUsed } from "../../../usage";
 
 /*
   hs-checkout-upsell-card — Promotional upsell card shown at checkout
@@ -174,6 +175,7 @@ export function CheckoutUpsellCard({
   style,
   className,
 }: CheckoutUpsellCardProps) {
+  markUsed("CheckoutUpsellCard");
   const [qty, setQty] = useState(defaultQty);
   const [isMobile, setIsMobile] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);

@@ -3,6 +3,7 @@ import { Search, Menu, X } from "lucide-react";
 import { Btn } from "./btn";
 import { HSLogo, useIsDark } from "./hs-logo";
 import lockupDark from "../../../assets/type=Lockup, color=brand, Theme=Dark.svg?url";
+import { markUsed } from "../../../usage";
 
 const iconBtn: React.CSSProperties = {
   width: "var(--space-6)", height: "var(--space-6)", display: "flex", alignItems: "center", justifyContent: "center",
@@ -20,6 +21,7 @@ const NAV_LINKS = ["Home", "Explore", "Campaigns", "Pricing", "About"];
 
 /* ── TopNavDesktop ─────────────────────────────────────────── */
 export function TopNavDesktop() {
+  markUsed("TopNavDesktop");
   const isDark = useIsDark();
   return (
     <nav
@@ -92,6 +94,7 @@ export function TopNavDesktop() {
 
 /* ── TopNavMobile ──────────────────────────────────────────── */
 export function TopNavMobile() {
+  markUsed("TopNavMobile");
   const [open, setOpen] = useState(false);
   const isDark = useIsDark();
 

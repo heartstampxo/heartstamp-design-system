@@ -3,6 +3,12 @@ import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import dts from 'vite-plugin-dts'
+import { readFileSync } from 'fs'
+
+// Baked into the usage beacon (src/usage.ts), so reports say which release an
+// app runs. npm publish rebuilds after CI's version bump (prepublishOnly), so
+// the published files carry the published version.
+const version = JSON.parse(readFileSync(path.resolve(__dirname, 'package.json'), 'utf8')).version
 
 const entries = {
   index: path.resolve(__dirname, 'src/index.ts'),
@@ -13,6 +19,9 @@ const entries = {
 }
 
 export default defineConfig({
+  define: {
+    __DS_VERSION__: JSON.stringify(version),
+  },
   server: {
     port: process.env.PORT ? parseInt(process.env.PORT) : 5173,
   },
@@ -21,7 +30,7 @@ export default defineConfig({
     // Tailwind is not being actively used – do not remove them
     react(),
     tailwindcss(),
-    dts({ entryRoot: 'src', rollupTypes: false, insertTypesEntry: true, exclude: ['src/pages/**', 'src/test/**', 'src/**/*.test.{ts,tsx}', 'src/main.tsx', 'src/app/App.tsx', 'src/app/routes.tsx', 'src/styles/**'] }),
+    dts({ entryRoot: 'src', rollupTypes: false, insertTypesEntry: true, exclude: ['src/pages/**', 'src/test/**', 'src/**/*.test.{ts,tsx}', 'src/main.tsx', 'src/app/docs-tracking.ts', 'src/app/App.tsx', 'src/app/routes.tsx', 'src/styles/**'] }),
   ],
   resolve: {
     alias: {

@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 interface LblProps {
   children: React.ReactNode;
@@ -7,6 +8,7 @@ interface LblProps {
 }
 
 export function Lbl({ children, style, htmlFor }: LblProps) {
+  markUsed("Lbl");
   return (
     <label
       htmlFor={htmlFor}

@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Tooltip wrapper primitive */
 
@@ -8,6 +9,7 @@ interface TipProps {
 }
 
 export function Tip({ label, children }: TipProps) {
+  markUsed("Tip");
   const [rect, setRect] = useState<DOMRect | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 

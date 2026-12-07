@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 type BdgVariant = "default" | "secondary" | "outline" | "destructive" | "success" | "warning";
 
@@ -16,6 +17,7 @@ interface VariantStyle {
 
 /* HeartStamp — Badge primitive */
 export function Bdg({ variant = "default", children, style }: BdgProps) {
+  markUsed("Bdg");
   const vmap: Record<BdgVariant, VariantStyle> = {
     default:     { background: "var(--accent)",           color: "var(--color-text-on-primary)" },
     secondary:   { background: "var(--secondary-subtle)", color: "var(--secondary)" },

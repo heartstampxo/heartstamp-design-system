@@ -3944,6 +3944,9 @@ function PageIntro() {
         <Btn variant="default" onClick={() => goToPage("accordion")}><ArrowRight size={16} style={{ marginRight: "var(--space-1-5)" }} />Browse Components</Btn>
         <a href="https://github.com/mdheartstamp/heartstamp-design-system" target="_blank" rel="noopener noreferrer"><Btn variant="outline" style={{ borderRadius: "999px" }}><Github size={15} style={{ marginRight: "var(--space-1-5)" }} />GitHub Repo</Btn></a>
       </div>
+      <p style={{ margin: `var(--space-5) 0 0`, fontSize: "var(--font-size-body-13)", color: "var(--color-text-disabled)" }}>
+        Created and maintained by Md Eftakher (<a href="https://github.com/easiblu" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 2 }}>@easiblu</a>).
+      </p>
     </div>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: "var(--space-3)", marginBottom: "var(--space-9)" }}>
       {features.map(({ Icon, title, desc }) => (
@@ -4420,6 +4423,10 @@ import { Inp, Lbl, Swt } from '@heartstampxo/design-system'
           </Callout>
         </div>
       </div>
+
+      <p style={{ margin: `var(--space-8) 0 0`, fontSize: "var(--font-size-body-13)", color: "var(--color-text-disabled)" }}>
+        Still stuck? The design system is maintained by Md Eftakher (<a href="https://github.com/easiblu" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 2 }}>@easiblu</a>).
+      </p>
     </div>
   );
 }

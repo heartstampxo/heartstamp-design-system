@@ -8,6 +8,7 @@ import visa from "../../../assets/payment_logos/visa.svg?url";
 import amex from "../../../assets/payment_logos/amex.svg?url";
 import googlePay from "../../../assets/footer/google-pay.svg?url";
 import applePay from "../../../assets/footer/apple-pay.svg?url";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    WEBSITE FOOTER — the marketing site's footer.
@@ -401,6 +402,7 @@ export function WebsiteFooter({
   className,
   style,
 }: WebsiteFooterProps) {
+  markUsed("WebsiteFooter");
   useInjectedStyle("hs-wfoot", FOOTER_CSS_MIN);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const [shown, setShown] = React.useState(!reveal);

@@ -24,6 +24,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "./tooltip";
+import { markUsed } from "../../../usage";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
@@ -66,6 +67,7 @@ function SidebarProvider({
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) {
+  markUsed("SidebarProvider");
   const isMobile = useIsMobile();
   const [openMobile, setOpenMobile] = React.useState(false);
 
@@ -163,6 +165,7 @@ function Sidebar({
   variant?: "sidebar" | "floating" | "inset";
   collapsible?: "offcanvas" | "icon" | "none";
 }) {
+  markUsed("Sidebar");
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 
   if (collapsible === "none") {
@@ -257,6 +260,7 @@ function SidebarTrigger({
   onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
+  markUsed("SidebarTrigger");
   const { toggleSidebar } = useSidebar();
 
   return (
@@ -279,6 +283,7 @@ function SidebarTrigger({
 }
 
 function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
+  markUsed("SidebarRail");
   const { toggleSidebar } = useSidebar();
 
   return (
@@ -304,6 +309,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
 }
 
 function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
+  markUsed("SidebarInset");
   return (
     <main
       data-slot="sidebar-inset"
@@ -321,6 +327,7 @@ function SidebarInput({
   className,
   ...props
 }: React.ComponentProps<typeof Input>) {
+  markUsed("SidebarInput");
   return (
     <Input
       data-slot="sidebar-input"
@@ -332,6 +339,7 @@ function SidebarInput({
 }
 
 function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("SidebarHeader");
   return (
     <div
       data-slot="sidebar-header"
@@ -343,6 +351,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("SidebarFooter");
   return (
     <div
       data-slot="sidebar-footer"
@@ -357,6 +366,7 @@ function SidebarSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof Separator>) {
+  markUsed("SidebarSeparator");
   return (
     <Separator
       data-slot="sidebar-separator"
@@ -368,6 +378,7 @@ function SidebarSeparator({
 }
 
 function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("SidebarContent");
   return (
     <div
       data-slot="sidebar-content"
@@ -382,6 +393,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
+  markUsed("SidebarGroup");
   return (
     <div
       data-slot="sidebar-group"
@@ -397,6 +409,7 @@ function SidebarGroupLabel({
   asChild = false,
   ...props
 }: React.ComponentProps<"div"> & { asChild?: boolean }) {
+  markUsed("SidebarGroupLabel");
   const Comp = asChild ? Slot : "div";
 
   return (
@@ -418,6 +431,7 @@ function SidebarGroupAction({
   asChild = false,
   ...props
 }: React.ComponentProps<"button"> & { asChild?: boolean }) {
+  markUsed("SidebarGroupAction");
   const Comp = asChild ? Slot : "button";
 
   return (
@@ -440,6 +454,7 @@ function SidebarGroupContent({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  markUsed("SidebarGroupContent");
   return (
     <div
       data-slot="sidebar-group-content"
@@ -451,6 +466,7 @@ function SidebarGroupContent({
 }
 
 function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
+  markUsed("SidebarMenu");
   return (
     <ul
       data-slot="sidebar-menu"
@@ -462,6 +478,7 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
 }
 
 function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
+  markUsed("SidebarMenuItem");
   return (
     <li
       data-slot="sidebar-menu-item"
@@ -507,6 +524,7 @@ function SidebarMenuButton({
   isActive?: boolean;
   tooltip?: string | React.ComponentProps<typeof TooltipContent>;
 } & VariantProps<typeof sidebarMenuButtonVariants>) {
+  markUsed("SidebarMenuButton");
   const Comp = asChild ? Slot : "button";
   const { isMobile, state } = useSidebar();
 
@@ -553,6 +571,7 @@ function SidebarMenuAction({
   asChild?: boolean;
   showOnHover?: boolean;
 }) {
+  markUsed("SidebarMenuAction");
   const Comp = asChild ? Slot : "button";
 
   return (
@@ -580,6 +599,7 @@ function SidebarMenuBadge({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  markUsed("SidebarMenuBadge");
   return (
     <div
       data-slot="sidebar-menu-badge"
@@ -605,6 +625,7 @@ function SidebarMenuSkeleton({
 }: React.ComponentProps<"div"> & {
   showIcon?: boolean;
 }) {
+  markUsed("SidebarMenuSkeleton");
   // Random width between 50 to 90%.
   const width = React.useMemo(() => {
     return `${Math.floor(Math.random() * 40) + 50}%`;
@@ -637,6 +658,7 @@ function SidebarMenuSkeleton({
 }
 
 function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
+  markUsed("SidebarMenuSub");
   return (
     <ul
       data-slot="sidebar-menu-sub"
@@ -655,6 +677,7 @@ function SidebarMenuSubItem({
   className,
   ...props
 }: React.ComponentProps<"li">) {
+  markUsed("SidebarMenuSubItem");
   return (
     <li
       data-slot="sidebar-menu-sub-item"
@@ -676,6 +699,7 @@ function SidebarMenuSubButton({
   size?: "sm" | "md";
   isActive?: boolean;
 }) {
+  markUsed("SidebarMenuSubButton");
   const Comp = asChild ? Slot : "a";
 
   return (

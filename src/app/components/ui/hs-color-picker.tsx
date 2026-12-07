@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Inp } from "./hs-inp";
 import { Sep } from "./hs-sep";
+import { markUsed } from "../../../usage";
 
 /* ─── Color utilities ──────────────────────────────────────── */
 
@@ -89,6 +90,7 @@ export function ColorPicker({
   anchorRect,
   onClose,
 }: ColorPickerProps) {
+  markUsed("ColorPicker");
   const [hue, setHue] = useState(() => hexToHsv(color)[0]);
   const [sat, setSat] = useState(() => hexToHsv(color)[1]);
   const [val, setVal] = useState(() => hexToHsv(color)[2]);

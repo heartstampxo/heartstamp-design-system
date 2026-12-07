@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Lbl } from "./hs-lbl";
 import { Kbd, KbdGroup } from "./hs-kbd";
+import { markUsed } from "../../../usage";
 
 /* ─────────────────────────────────────────────────────────────
    hs-inp — HeartStamp Input primitive
@@ -32,6 +33,7 @@ export function Inp({
   placeholder, value, onChange, type = "text",
   disabled, error, id, style, label, iconLeft, iconRight, kbd,
 }: InpProps) {
+  markUsed("Inp");
   const [focused, setFocused] = useState(false);
 
   const borderColor = error

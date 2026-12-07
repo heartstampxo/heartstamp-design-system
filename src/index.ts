@@ -148,3 +148,7 @@ export * from './app/components/ui/hs-stampy-promotions';
 
 // ── Style Sidebar (desktop + mobile) ────────────────────────────────────────
 export * from './app/components/ui/hs-style-sidebar';
+
+// ── Usage beacon ────────────────────────────────────────────────────────────
+// Off until an app calls configureUsage(); reports to the health dashboard
+export { configureUsage, type UsageConfig } from './usage';

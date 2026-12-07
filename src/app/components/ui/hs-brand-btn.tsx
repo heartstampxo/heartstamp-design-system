@@ -1,4 +1,5 @@
 import React, { useId, useRef, useState } from "react";
+import { markUsed } from "../../../usage";
 
 /* ─── Shared base ─────────────────────────────────────────────
    Figma spec (node 640:159193):
@@ -157,6 +158,7 @@ function LinkPayLogo() {
 
 /** Apple Pay — dark charcoal pill, Apple Pay wordmark. Matches Figma node 640:159193. */
 export function AppleBtn({ label = "", ...props }: BrandBtnProps) {
+  markUsed("AppleBtn");
   return (
     <BrandBase
       bg="#1c1c1e"
@@ -172,6 +174,7 @@ export function AppleBtn({ label = "", ...props }: BrandBtnProps) {
 
 /** Google Pay — white in light mode, #1c1c1e in dark mode (same as Apple Pay). Matches Figma node 640:159193. */
 export function GoogleBtn({ label = "", ...props }: BrandBtnProps) {
+  markUsed("GoogleBtn");
   return (
     <BrandBase
       bg="var(--color-google-pay-bg)"
@@ -187,6 +190,7 @@ export function GoogleBtn({ label = "", ...props }: BrandBtnProps) {
 
 /** Amazon Pay — yellow pill, Amazon Pay wordmark centred. Matches Figma node 640:159193. */
 export function AmazonBtn({ label = "", ...props }: BrandBtnProps) {
+  markUsed("AmazonBtn");
   return (
     <BrandBase
       bg="#FFD814"
@@ -202,6 +206,7 @@ export function AmazonBtn({ label = "", ...props }: BrandBtnProps) {
 
 /** Link Pay — green pill, white circle chevron + "link" wordmark. Matches Figma node 640:159193. */
 export function LinkBtn({ label = "", ...props }: BrandBtnProps) {
+  markUsed("LinkBtn");
   return (
     <BrandBase
       bg="#00D13F"

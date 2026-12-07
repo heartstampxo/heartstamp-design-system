@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Switch primitive */
 
@@ -15,6 +16,7 @@ export function Swt({
   disabled?: boolean;
   size?: "sm" | "lg";
 }) {
+  markUsed("Swt");
   const trackW  = size === "lg" ? 58 : 40;
   const trackH  = size === "lg" ? 32 : 24;
   const thumbSz = size === "lg" ? 28 : 20;

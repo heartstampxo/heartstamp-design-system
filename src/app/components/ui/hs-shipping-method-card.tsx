@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { markUsed } from "../../../usage";
 
 /*
   hs-shipping-method-card — Selectable shipping method row
@@ -73,6 +74,7 @@ export function ShippingMethodCard({
   style,
   className,
 }: ShippingMethodCardProps) {
+  markUsed("ShippingMethodCard");
   const [focusVisible, setFocusVisible] = useState(false);
   const pointerDown = useRef(false);
 

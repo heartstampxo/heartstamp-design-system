@@ -30,6 +30,21 @@ const TAG_STYLES: Record<string, { bg: string; color: string }> = {
 
 const RELEASES: Release[] = [
   {
+    version: "2.1.77", date: "3 Dec 2026",
+    title: "Usage beacon, and page views and copies on the docs",
+    tags: ["feature"],
+    items: [
+      "The design system now tells the analytics dashboard which components show up in your app, and which design system version it runs. You do not need to change any code. It starts when you install this version.",
+      "An open page sends one small report at most once a minute, and when the tab is hidden. A report has the app name, the design system version and the names of the components on the page. Nothing about the user is sent.",
+      "Your app is named by its web address, for example app.heartstamp.com. Pages on localhost never report, so local development stays quiet. Browsers with Do Not Track turned on never report.",
+      "New configureUsage() function, all options optional. Use app to set your own name, sampleRate to report from only some visits (0.1 is one visit in ten), or enabled: false to switch it off.",
+      "Every component now calls markUsed(\"Name\") while it renders. It only adds the name to a list, so it is safe in server components and does nothing on the server.",
+      "A new test fails if an exported component does not call markUsed. When you add a component, add markUsed with its exported name as the first line.",
+      "This docs site switches the beacon off, because it shows every component.",
+      "This docs site now counts page views and copies, so the dashboard can show which components people and AI tools take code from. A copy counts whether it comes from a copy button or by hand, and notes if it was code, an install command or other text.",
+      "Nothing about the visitor is sent, only the page and the kind of copy. The docs site does not count on localhost or with Do Not Track.",    ],
+  },
+  {
     version: "2.1.76", date: "28 Nov 2026",
     title: "Btn passes its ref on, so menus with a Btn trigger open again",
     tags: ["fix"],

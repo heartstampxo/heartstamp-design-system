@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { markUsed } from "../../../usage";
 
 /*
   hs-payment-method-card — Selectable saved payment method row
@@ -178,6 +179,7 @@ export function PaymentMethodCard({
   style,
   className,
 }: PaymentMethodCardProps) {
+  markUsed("PaymentMethodCard");
   const [focusVisible, setFocusVisible] = useState(false);
   const pointerDown = useRef(false);
 

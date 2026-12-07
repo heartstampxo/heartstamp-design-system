@@ -40,6 +40,7 @@ import EX07 from "../../../assets/Mascots/Social-Ready Expressions/Small Smile.w
 import EX08 from "../../../assets/Mascots/Social-Ready Expressions/Streaming Tears.webp";
 import EX09 from "../../../assets/Mascots/Social-Ready Expressions/Tears in Eyes.webp";
 import EX10 from "../../../assets/Mascots/Social-Ready Expressions/Wink.webp";
+import { markUsed } from "../../../usage";
 
 /* ── Types ─────────────────────────────────────────────────── */
 
@@ -104,6 +105,7 @@ function downloadAsset(src: string, filename: string) {
 /* ── MascotCard ────────────────────────────────────────────── */
 
 export function MascotCard({ label, src, filename }: MascotAsset) {
+  markUsed("MascotCard");
   const [hover, setHover] = useState(false);
 
   return (
@@ -162,6 +164,7 @@ export function MascotCard({ label, src, filename }: MascotAsset) {
 /* ── MascotGrid ────────────────────────────────────────────── */
 
 export function MascotGrid({ assets }: { assets: MascotAsset[] }) {
+  markUsed("MascotGrid");
   return (
     <div style={{
       display: "grid",
@@ -185,6 +188,7 @@ const slideSpring = { type: "spring" as const, stiffness: 320, damping: 28, mass
 
 
 export function AnatomySlider({ slides }: { slides: MascotAsset[] }) {
+  markUsed("AnatomySlider");
   const [index, setIndex]         = useState(0);
   const [slideWidth, setSlideWidth] = useState(0);
   const containerRef              = useRef<HTMLDivElement>(null);

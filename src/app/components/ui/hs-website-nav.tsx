@@ -7,6 +7,7 @@ import { HSLockup, HSEmblem } from "./hs-logo";
 import { Inp } from "./hs-inp";
 import { Avt } from "./hs-avt";
 import { ProfileNavDesktop, ProfileNavMobile } from "./profile-nav";
+import { markUsed } from "../../../usage";
 
 /*
   hs-website-nav — HeartStamp website navigation
@@ -278,6 +279,7 @@ export function WebsiteNav({
   showCategoryStrip  = true,
   showInvitationBtn  = true,
 }: WebsiteNavProps) {
+  markUsed("WebsiteNav");
   const [searchVal, setSearchVal] = useState("");
   const containerRef              = useRef<HTMLDivElement>(null);
   const [isCompact, setIsCompact] = useState(false);
@@ -415,6 +417,7 @@ export function WebsiteNavMobile({
   bgVariant         = "default",
   initialProfileOpen = false,
 }: WebsiteNavMobileProps) {
+  markUsed("WebsiteNavMobile");
   const [navOpen, setNavOpen]         = useState(initialOpen || initialView === "search");
   const [view, setView]               = useState<"nav" | "search">(initialView);
   const [searchVal, setSearchVal]     = useState("");
@@ -705,6 +708,7 @@ export function WebsiteNavResponsive({
   showCategoryStrip = true,
   showInvitationBtn = true,
 }: WebsiteNavResponsiveProps) {
+  markUsed("WebsiteNavResponsive");
   const containerRef            = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
 

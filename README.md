@@ -273,6 +273,12 @@ import { Btn, Inp, Crd, Bdg, HSLogo } from '@heartstampxo/design-system';
 
 ---
 
+## Maintainer
+
+Created and maintained by **Md Eftakher** ([@easiblu](https://github.com/easiblu)).
+
+---
+
 ## License
 
 MIT

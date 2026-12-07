@@ -15,6 +15,7 @@ import {
   normaliseSocialHandle,
   type SocialPlatform,
 } from "./hs-social-icons";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    HeartStamp — Social Handles
@@ -166,6 +167,7 @@ export function SocialHandles({
   style,
   className,
 }: SocialHandlesProps) {
+  markUsed("SocialHandles");
   const uid = useId();
   const inputId = `${uid}-handle`;
 

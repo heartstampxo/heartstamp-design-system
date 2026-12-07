@@ -5,11 +5,13 @@ import * as MenubarPrimitive from "@radix-ui/react-menubar";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Menubar({
   className,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Root>) {
+  markUsed("Menubar");
   return (
     <MenubarPrimitive.Root
       data-slot="menubar"
@@ -25,24 +27,28 @@ function Menubar({
 function MenubarMenu({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Menu>) {
+  markUsed("MenubarMenu");
   return <MenubarPrimitive.Menu data-slot="menubar-menu" {...props} />;
 }
 
 function MenubarGroup({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Group>) {
+  markUsed("MenubarGroup");
   return <MenubarPrimitive.Group data-slot="menubar-group" {...props} />;
 }
 
 function MenubarPortal({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Portal>) {
+  markUsed("MenubarPortal");
   return <MenubarPrimitive.Portal data-slot="menubar-portal" {...props} />;
 }
 
 function MenubarRadioGroup({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.RadioGroup>) {
+  markUsed("MenubarRadioGroup");
   return (
     <MenubarPrimitive.RadioGroup data-slot="menubar-radio-group" {...props} />
   );
@@ -52,6 +58,7 @@ function MenubarTrigger({
   className,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Trigger>) {
+  markUsed("MenubarTrigger");
   return (
     <MenubarPrimitive.Trigger
       data-slot="menubar-trigger"
@@ -71,6 +78,7 @@ function MenubarContent({
   sideOffset = 8,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Content>) {
+  markUsed("MenubarContent");
   return (
     <MenubarPortal>
       <MenubarPrimitive.Content
@@ -97,6 +105,7 @@ function MenubarItem({
   inset?: boolean;
   variant?: "default" | "destructive";
 }) {
+  markUsed("MenubarItem");
   return (
     <MenubarPrimitive.Item
       data-slot="menubar-item"
@@ -117,6 +126,7 @@ function MenubarCheckboxItem({
   checked,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.CheckboxItem>) {
+  markUsed("MenubarCheckboxItem");
   return (
     <MenubarPrimitive.CheckboxItem
       data-slot="menubar-checkbox-item"
@@ -142,6 +152,7 @@ function MenubarRadioItem({
   children,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.RadioItem>) {
+  markUsed("MenubarRadioItem");
   return (
     <MenubarPrimitive.RadioItem
       data-slot="menubar-radio-item"
@@ -168,6 +179,7 @@ function MenubarLabel({
 }: React.ComponentProps<typeof MenubarPrimitive.Label> & {
   inset?: boolean;
 }) {
+  markUsed("MenubarLabel");
   return (
     <MenubarPrimitive.Label
       data-slot="menubar-label"
@@ -185,6 +197,7 @@ function MenubarSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Separator>) {
+  markUsed("MenubarSeparator");
   return (
     <MenubarPrimitive.Separator
       data-slot="menubar-separator"
@@ -198,6 +211,7 @@ function MenubarShortcut({
   className,
   ...props
 }: React.ComponentProps<"span">) {
+  markUsed("MenubarShortcut");
   return (
     <span
       data-slot="menubar-shortcut"
@@ -213,6 +227,7 @@ function MenubarShortcut({
 function MenubarSub({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Sub>) {
+  markUsed("MenubarSub");
   return <MenubarPrimitive.Sub data-slot="menubar-sub" {...props} />;
 }
 
@@ -224,6 +239,7 @@ function MenubarSubTrigger({
 }: React.ComponentProps<typeof MenubarPrimitive.SubTrigger> & {
   inset?: boolean;
 }) {
+  markUsed("MenubarSubTrigger");
   return (
     <MenubarPrimitive.SubTrigger
       data-slot="menubar-sub-trigger"
@@ -244,6 +260,7 @@ function MenubarSubContent({
   className,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.SubContent>) {
+  markUsed("MenubarSubContent");
   return (
     <MenubarPrimitive.SubContent
       data-slot="menubar-sub-content"

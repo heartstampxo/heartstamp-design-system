@@ -12,6 +12,7 @@ import cardImg3 from "../../../assets/promo-cards/card-3.webp";
 import cardImg4 from "../../../assets/promo-cards/card-4.webp";
 import cardImg5 from "../../../assets/promo-cards/card-5.webp";
 import cardImg6 from "../../../assets/promo-cards/card-6.webp";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    Types
@@ -834,6 +835,7 @@ export function StampyPromotions({
   style,
   className,
 }: StampyPromotionsProps) {
+  markUsed("StampyPromotions");
   const allCards = (cards && cards.length > 0) ? cards : DEMO_CARDS;
   const n        = allCards.length;
 

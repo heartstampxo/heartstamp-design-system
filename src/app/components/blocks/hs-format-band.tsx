@@ -12,6 +12,7 @@ import deck131 from "../../../assets/deck/card-131.webp";
 import deck132 from "../../../assets/deck/card-132.webp";
 import deck133 from "../../../assets/deck/card-133.webp";
 import deck134 from "../../../assets/deck/card-134.webp";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    FORMAT BAND — the printed-versus-digital panel.
@@ -315,6 +316,7 @@ export function FormatBand({
   className,
   style,
 }: FormatBandProps) {
+  markUsed("FormatBand");
   useInjectedStyle("hs-fband", BAND_CSS_MIN);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const boxRef = React.useRef<HTMLDivElement>(null);

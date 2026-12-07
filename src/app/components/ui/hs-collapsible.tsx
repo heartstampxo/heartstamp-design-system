@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { markUsed } from "../../../usage";
 
 interface CollapsibleProps {
   trigger: React.ReactNode;
@@ -7,6 +8,7 @@ interface CollapsibleProps {
 }
 
 export function Collapsible({ trigger, children }: CollapsibleProps) {
+  markUsed("Collapsible");
   const [open, setOpen] = useState(false);
   return (
     <div style={{ border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", overflow: "hidden" }}>

@@ -23,6 +23,7 @@ import {
   Ticket, Package, ShieldCheck, Wallet, PartyPopper, Image as ImageIcon, Heart,
 } from "lucide-react";
 import { cssMin, useInjectedStyle } from "./hs-style-inject";
+import { markUsed } from "../../../usage";
 
 /* ── Data ──────────────────────────────────────────────────────────────── */
 
@@ -442,6 +443,7 @@ export function NotificationRow({
   item, unread = false, menuOpen = false, bare = false,
   onClick, onShowMore, onKebabToggle, onMarkUnread, onArchive,
 }: NotificationRowProps) {
+  markUsed("NotificationRow");
   useInjectedStyle("hs-notif", NOTIF_CSS_MIN);
   const row = (
       <div
@@ -539,6 +541,7 @@ export function Notification({
   markAllLabel = "Mark all as read",
   onItemClick, onShowMore, onArchive, onMarkAllRead, onOpenChange,
 }: NotificationProps) {
+  markUsed("Notification");
   useInjectedStyle("hs-notif", NOTIF_CSS_MIN);
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(defaultOpen);

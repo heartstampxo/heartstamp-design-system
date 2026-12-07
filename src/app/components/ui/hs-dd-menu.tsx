@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { markUsed } from "../../../usage";
 
 interface DdMenuItem {
   label?: string;
@@ -25,6 +26,7 @@ interface DdMenuProps {
 }
 
 export function DdMenu({ trigger, items, style, fixed }: DdMenuProps) {
+  markUsed("DdMenu");
   const [open, setOpen] = useState(false);
   const [rect, setRect] = useState<DOMRect | null>(null);
   const ref = useRef<HTMLDivElement>(null);

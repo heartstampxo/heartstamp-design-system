@@ -1,6 +1,7 @@
 import React from "react";
 import { Info, XCircle, CheckCircle2, AlertTriangle, LucideIcon } from "lucide-react";
 import defaultStampyIcon from "../../../assets/Mascots/Social-Ready Expressions/Excited Smile.webp";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    HeartStamp — Alerts
@@ -59,6 +60,7 @@ const alrtBodyStyle: React.CSSProperties = {
 
 /* HeartStamp — Alert primitive */
 export function Alrt({ variant = "default", title, children }: AlrtProps) {
+  markUsed("Alrt");
   const v = VARIANTS[variant];
 
   return (
@@ -161,6 +163,7 @@ export interface AlrtStrongProps {
  * up to weight 600. Use it to mark the action the user should take.
  */
 export function AlrtStrong({ children }: AlrtStrongProps) {
+  markUsed("AlrtStrong");
   return <strong style={alrtStrongStyle}>{children}</strong>;
 }
 
@@ -184,6 +187,7 @@ export function StampyAlrt({
   style,
   className,
 }: StampyAlrtProps) {
+  markUsed("StampyAlrt");
   return (
     <div
       role="status"

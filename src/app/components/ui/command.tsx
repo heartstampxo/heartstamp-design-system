@@ -12,11 +12,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "./dialog";
+import { markUsed } from "../../../usage";
 
 function Command({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive>) {
+  markUsed("Command");
   return (
     <CommandPrimitive
       data-slot="command"
@@ -38,6 +40,7 @@ function CommandDialog({
   title?: string;
   description?: string;
 }) {
+  markUsed("CommandDialog");
   return (
     <Dialog {...props}>
       <DialogHeader className="sr-only">
@@ -57,6 +60,7 @@ function CommandInput({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
+  markUsed("CommandInput");
   return (
     <div
       data-slot="command-input-wrapper"
@@ -79,6 +83,7 @@ function CommandList({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.List>) {
+  markUsed("CommandList");
   return (
     <CommandPrimitive.List
       data-slot="command-list"
@@ -94,6 +99,7 @@ function CommandList({
 function CommandEmpty({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
+  markUsed("CommandEmpty");
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
@@ -107,6 +113,7 @@ function CommandGroup({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Group>) {
+  markUsed("CommandGroup");
   return (
     <CommandPrimitive.Group
       data-slot="command-group"
@@ -123,6 +130,7 @@ function CommandSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Separator>) {
+  markUsed("CommandSeparator");
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
@@ -136,6 +144,7 @@ function CommandItem({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Item>) {
+  markUsed("CommandItem");
   return (
     <CommandPrimitive.Item
       data-slot="command-item"
@@ -152,6 +161,7 @@ function CommandShortcut({
   className,
   ...props
 }: React.ComponentProps<"span">) {
+  markUsed("CommandShortcut");
   return (
     <span
       data-slot="command-shortcut"

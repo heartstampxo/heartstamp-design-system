@@ -7,6 +7,7 @@ import bannerClip from "../../../assets/deals/banner.mp4";
 import card3dClip from "../../../assets/deals/card-3d.mp4";
 import badge25 from "../../../assets/deals/discount-1.svg?url";
 import badge50 from "../../../assets/deals/discount-2.svg?url";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    DEALS — "Shop This Week's Top Deals".
@@ -254,6 +255,7 @@ export function Deals({
   className,
   style,
 }: DealsProps) {
+  markUsed("Deals");
   useInjectedStyle("hs-deals", DEALS_CSS_MIN);
   const rootRef = React.useRef<HTMLDivElement>(null);
   useRevealCascade(rootRef, reveal, [cards, heading]);

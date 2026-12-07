@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    HeartStamp — Popover kit
@@ -100,6 +101,7 @@ const CONTROL_CSS = `
 `;
 
 export function ControlStyles() {
+  markUsed("ControlStyles");
   return <style>{CONTROL_CSS}</style>;
 }
 
@@ -211,5 +213,6 @@ const PLACEHOLDER_CSS =
   `.${PLACEHOLDER_CLASS}::placeholder { color: ${PLACEHOLDER_COLOR}; opacity: 1; }`;
 
 export function PlaceholderStyle() {
+  markUsed("PlaceholderStyle");
   return <style>{PLACEHOLDER_CSS}</style>;
 }

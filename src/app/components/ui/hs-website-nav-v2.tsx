@@ -44,6 +44,7 @@ import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "./she
 import { Notification, type NotificationItem } from "./hs-notifications";
 import { MEGA_MENUS, type MegaMenu } from "./hs-mega-menu-data";
 import stampyBtnGraphic from "../../../assets/stampy/stampy-btn-graphic.svg?url";
+import { markUsed } from "../../../usage";
 
 /* ── Static data (from the standalone) ─────────────────────────────────── */
 
@@ -1039,6 +1040,7 @@ export function WebsiteNavV2({
   onNotificationArchive, onNotificationMarkAllRead,
   onCart, onProfile, onAskStampy, onCategoryClick, onCategoryHover,
 }: WebsiteNavV2Props) {
+  markUsed("WebsiteNavV2");
   useInjectedStyle("hs-nav-v2", NAV_CSS_MIN);
   const typed = useNavTypewriter(searchPrompts, searchPlaceholder);
   const rootRef = useRef<HTMLElement>(null);

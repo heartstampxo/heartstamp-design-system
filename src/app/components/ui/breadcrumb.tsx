@@ -3,12 +3,15 @@ import { Slot } from "@radix-ui/react-slot";
 import { ChevronRight, MoreHorizontal } from "lucide-react";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
+  markUsed("Breadcrumb");
   return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />;
 }
 
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
+  markUsed("BreadcrumbList");
   return (
     <ol
       data-slot="breadcrumb-list"
@@ -22,6 +25,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
 }
 
 function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
+  markUsed("BreadcrumbItem");
   return (
     <li
       data-slot="breadcrumb-item"
@@ -38,6 +42,7 @@ function BreadcrumbLink({
 }: React.ComponentProps<"a"> & {
   asChild?: boolean;
 }) {
+  markUsed("BreadcrumbLink");
   const Comp = asChild ? Slot : "a";
 
   return (
@@ -50,6 +55,7 @@ function BreadcrumbLink({
 }
 
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
+  markUsed("BreadcrumbPage");
   return (
     <span
       data-slot="breadcrumb-page"
@@ -67,6 +73,7 @@ function BreadcrumbSeparator({
   className,
   ...props
 }: React.ComponentProps<"li">) {
+  markUsed("BreadcrumbSeparator");
   return (
     <li
       data-slot="breadcrumb-separator"
@@ -84,6 +91,7 @@ function BreadcrumbEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
+  markUsed("BreadcrumbEllipsis");
   return (
     <span
       data-slot="breadcrumb-ellipsis"

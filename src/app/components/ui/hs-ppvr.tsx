@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Popover primitive */
 
@@ -13,6 +14,7 @@ interface PpvrProps {
 }
 
 export function Ppvr({ trigger, children, title, style, contentStyle }: PpvrProps) {
+  markUsed("Ppvr");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 

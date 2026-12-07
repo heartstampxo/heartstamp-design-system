@@ -86,3 +86,4 @@ export * from '../app/components/ui/hs-notifications';
 export * from '../app/components/ui/hs-mega-menu-data';
 export * from '../app/components/ui/profile-nav';
 export * from '../app/components/ui/stepper';
+export { configureUsage, type UsageConfig } from '../usage';

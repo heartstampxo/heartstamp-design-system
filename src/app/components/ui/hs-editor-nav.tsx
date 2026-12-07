@@ -9,6 +9,7 @@ import { Btn } from "./btn";
 import { Bdg } from "./hs-bdg";
 import { Sep } from "./hs-sep";
 import { HSLockup, HSEmblem } from "./hs-logo";
+import { markUsed } from "../../../usage";
 
 /* ── Constants ───────────────────────────────────────────────── */
 
@@ -57,6 +58,7 @@ export interface EditorTopNavDesktopProps {
 /* ── Mobile ──────────────────────────────────────────────────── */
 
 export function EditorTopNav({ cartCount = 0 }: EditorTopNavProps) {
+  markUsed("EditorTopNav");
   const [open, setOpen]     = useState(false);
   const trackRef            = useRef<HTMLDivElement>(null);
   const contentRef          = useRef<HTMLDivElement>(null);
@@ -209,6 +211,7 @@ export function EditorTopNav({ cartCount = 0 }: EditorTopNavProps) {
 /* ── Desktop ─────────────────────────────────────────────────── */
 
 export function EditorTopNavDesktop({ cartCount = 0, zoom = 70, credits = 50 }: EditorTopNavDesktopProps) {
+  markUsed("EditorTopNavDesktop");
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 

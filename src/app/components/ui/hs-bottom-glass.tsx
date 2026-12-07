@@ -1,5 +1,6 @@
 import * as React from "react";
 import { useInjectedStyle, cssMin } from "./hs-style-inject";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    BOTTOM GLASS — the progressive blur pinned to the foot of the viewport.
@@ -136,6 +137,7 @@ export function BottomGlass({
   className,
   style,
 }: BottomGlassProps) {
+  markUsed("BottomGlass");
   useInjectedStyle("hs-glass", GLASS_CSS_MIN);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const veilRef = React.useRef<HTMLDivElement>(null);

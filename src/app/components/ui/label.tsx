@@ -4,11 +4,13 @@ import * as React from "react";
 import * as LabelPrimitive from "@radix-ui/react-label";
 
 import { cn } from "./utils";
+import { markUsed } from "../../../usage";
 
 function Label({
   className,
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root>) {
+  markUsed("Label");
   return (
     <LabelPrimitive.Root
       data-slot="label"

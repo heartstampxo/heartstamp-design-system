@@ -1,4 +1,5 @@
 import React from "react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — ScrollBox primitive */
 
@@ -9,6 +10,7 @@ interface ScrollBoxProps {
 }
 
 export function ScrollBox({ children, height = 160, style }: ScrollBoxProps) {
+  markUsed("ScrollBox");
   return (
     <div
       style={{

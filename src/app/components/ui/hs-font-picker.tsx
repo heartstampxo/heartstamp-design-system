@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { CONTROL_CLASS, ControlStyles, FONT_BODY, panelShell } from "./hs-popover-kit";
+import { markUsed } from "../../../usage";
 
 /* ═══════════════════════════════════════════════════════
    HeartStamp — Font Picker
@@ -155,6 +156,7 @@ export function FontPicker({
   style,
   className,
 }: FontPickerProps) {
+  markUsed("FontPicker");
   const rootRef = useRef<HTMLDivElement>(null);
 
   const selectedIndex = Math.max(fonts.findIndex((f) => f.id === value), 0);

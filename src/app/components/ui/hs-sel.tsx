@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { ChevronDown, Check } from "lucide-react";
+import { markUsed } from "../../../usage";
 
 /* HeartStamp — Select dropdown primitive */
 
@@ -17,6 +18,7 @@ interface SelProps {
 }
 
 export function Sel({ options = [], value, onChange, placeholder = "Select…", style }: SelProps) {
+  markUsed("Sel");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 

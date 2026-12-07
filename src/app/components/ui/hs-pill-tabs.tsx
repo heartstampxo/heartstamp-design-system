@@ -1,5 +1,6 @@
 import React, { useId, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { markUsed } from "../../../usage";
 
 export interface PillTabItem {
   value: string;
@@ -37,6 +38,7 @@ export function PillTabs({
   style,
   "aria-label": ariaLabel,
 }: PillTabsProps) {
+  markUsed("PillTabs");
   const id      = useId();
   const reduced = useReducedMotion();
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
