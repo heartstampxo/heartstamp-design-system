@@ -30,6 +30,22 @@ const TAG_STYLES: Record<string, { bg: string; color: string }> = {
 
 const RELEASES: Release[] = [
   {
+    version: "2.1.78", date: "8 Dec 2026",
+    title: "Mobile mega menu components",
+    tags: ["feature", "design"],
+    items: [
+      "New Mobile Menu page under Navigation. It has every piece of the new mobile mega menu, with its states, and a phone that rebuilds the mobile boards from these components alone.",
+      "MenuDrawer slides in from the left over a dimmed page. It is 360px wide, rounded on its right side, with a back button, a title and a close button. Change contentKey and the next level slides in. Escape and the dimmed page close it.",
+      "MenuRow has four styles. variant=\"section\" is an uppercase header with an optional count. \"main\" opens the next level and has a chevron. \"sub\" is a lighter leaf link with no chevron. \"all\" is the All X row in the brand colour.",
+      "MenuBanner is the mobile category banner, for the top of an occasion's second level. It has art, no art and loading states.",
+      "OccasionThumb is a round occasion picture with its label, with a selected state.",
+      "FilterChip is the listing pill. It is outlined, or filled when selected, and can have an icon and a count.",
+      "ListingCrossLink is the link to the other product at the end of a listing, for example \"Looking for birthday invitations?\".",
+      "FloatingTabBar, FloatingTab and FloatingTabIcon are the floating bottom navigation from the iOS handoff, with its four glyphs. The current tab is a filled disc. hidden slides the bar away.",
+      "All of them use the existing tokens. No token was added or changed.",
+    ],
+  },
+  {
     version: "2.1.77", date: "3 Dec 2026",
     title: "Usage beacon, and page views and copies on the docs",
     tags: ["feature"],
