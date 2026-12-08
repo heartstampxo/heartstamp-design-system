@@ -42,7 +42,7 @@ const DRAWER_CSS = `
   flex-direction: column;
   background: var(--color-bg-main);
   color: var(--color-text-primary);
-  border-radius: 0 var(--hs-mdrawer-radius, var(--radius-input)) var(--hs-mdrawer-radius, var(--radius-input)) 0;
+  border-radius: 0 var(--radius-input) var(--radius-input) 0;
   box-shadow: var(--shadow-xl);
   transform: translateX(-104%);
   transition: transform 320ms cubic-bezier(0.16, 0.84, 0.24, 1);
