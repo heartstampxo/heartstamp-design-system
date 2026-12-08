@@ -98,6 +98,7 @@ import { PageDeals } from "./pages/page-deals";
 import { PageFormatBand } from "./pages/page-format-band";
 import { PagePrivacyBanner } from "./pages/page-privacy-banner";
 import { PageBottomGlass } from "./pages/page-bottom-glass";
+import { PageMobileMenu } from "./pages/page-mobile-menu";
 import { FaqAccordion } from "./components/blocks/hs-faq";
 import { WebsiteFooter } from "./components/blocks/hs-website-footer";
 import { PageNotification } from "./pages/page-notification";
@@ -5871,6 +5872,7 @@ const PAGES: Record<string, any> = {
   "top-nav": PageTopNav,
   "editor-top-nav": PageEditorTopNav,
   "website-nav": PageWebsiteNav,
+  "mobile-menu": PageMobileMenu,
   "profile-nav": PageProfileNav,
   footer: PageFooter,
   // Chatbot

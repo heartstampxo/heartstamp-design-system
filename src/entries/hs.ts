@@ -84,6 +84,15 @@ export * from '../app/components/ui/hs-website-nav';
 export * from '../app/components/ui/hs-website-nav-v2'; /* testing phase */
 export * from '../app/components/ui/hs-notifications';
 export * from '../app/components/ui/hs-mega-menu-data';
+// Mobile mega menu: drawer, rows, banner, occasion thumbs, filter chips,
+// listing cross link and the floating tab bar.
+export * from '../app/components/ui/hs-menu-drawer';
+export * from '../app/components/ui/hs-menu-row';
+export * from '../app/components/ui/hs-menu-banner';
+export * from '../app/components/ui/hs-occasion-thumb';
+export * from '../app/components/ui/hs-filter-chip';
+export * from '../app/components/ui/hs-listing-cross-link';
+export * from '../app/components/ui/hs-floating-tab-bar';
 export * from '../app/components/ui/profile-nav';
 export * from '../app/components/ui/stepper';
 export { configureUsage, type UsageConfig } from '../usage';
